@@ -46,7 +46,7 @@ Light and heavy snowfall, a pile that really builds up on the composer's top edg
 
 The name is a pun on 西学东渐 — “Western learning spreading east”. Here, frost spreads east:
 
-- **West (the reference)**: silicon-valley micro-interaction restraint — slow snow, thin frost, no full-screen blizzard widget.
+- **West (the reference)**: Google's front-end restraint in micro-interactions and ambience — slow snow, thin frost, no full-screen blizzard widget.
 - **East (the graft)**: non-invasive integration into DSH; no core settings touched, no inference resources taken, just one `<canvas>` in `shell.overlay`.
 - **Snow dust**: multi-depth flakes on their own canvas, each with its own radius, alpha, phase and sinusoidal drift; light mode keeps roughly **68–155 flakes** by viewport area.
 - **Frost gradient**: the snow on the composer's top edge is not a texture — it is **pixel-by-pixel accumulation**, settling at the angle of repose, melting as you type, with independent hoarfrost in each corner.
