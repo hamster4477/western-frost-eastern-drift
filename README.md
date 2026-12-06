@@ -52,8 +52,7 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 
 <a id="install"></a>
 
-<details>
-<summary>🚀 安装方式（命令行 / 本地目录 / 离线包）</summary>
+## 🚀 安装方式
 
 ### 命令行（推荐）
 
@@ -81,12 +80,9 @@ dsh plugin --profile desktop add "file:/绝对路径/dsh-frost-snow-0.1.0.tgz"
 
 Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
 
-</details>
-
 <a id="features"></a>
 
-<details>
-<summary>✨ 特性与交互</summary>
+## ✨ 特性与交互
 
 ### 两种降雪模式
 
@@ -120,8 +116,6 @@ Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
 - 整层 Canvas `pointer-events: none`，不拦截点击、选中与拖拽；雪人互动只在你真的碰到雪时响应。
 - `visibilitychange` 切后台自动停 `requestAnimationFrame`；尊重 `prefers-reduced-motion`（雪花静止）。
 - 无网络请求、无遥测，不读取会话内容；唯一持久化是 `localStorage` 里的外观偏好。
-
-</details>
 
 <a id="config"></a>
 

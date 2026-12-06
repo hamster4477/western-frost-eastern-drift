@@ -53,8 +53,7 @@ The name is a pun on 西学东渐 — “Western learning spreading east”. Her
 
 <a id="install"></a>
 
-<details>
-<summary>🚀 Install (CLI / local checkout / offline tarball)</summary>
+## 🚀 Install
 
 ### CLI (recommended)
 
@@ -82,12 +81,9 @@ dsh plugin --profile desktop add "file:/absolute/path/dsh-frost-snow-0.1.0.tgz"
 
 Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
 
-</details>
-
 <a id="features"></a>
 
-<details>
-<summary>✨ Features &amp; interactions</summary>
+## ✨ Features &amp; interactions
 
 ### Two snowfall modes
 
@@ -121,8 +117,6 @@ Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
 - The overlay canvas sets `pointer-events: none` and never blocks clicks, selection or dragging.
 - `visibilitychange` stops `requestAnimationFrame` in a background tab; `prefers-reduced-motion` freezes the flakes.
 - No network requests, no telemetry, no session data. The only persistence is the appearance preference in `localStorage`.
-
-</details>
 
 <a id="config"></a>
 
