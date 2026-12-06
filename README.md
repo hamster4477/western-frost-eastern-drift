@@ -4,6 +4,8 @@
 
 **DSH Plugin** · 给 DeepSeek Harness 输入框的一场冬日微迁徙
 
+<sub><a href="README.en.md">English</a> · 中文</sub>
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
 [![Version](https://img.shields.io/badge/version-0.1.0-b9cfe4.svg)](CHANGELOG.md)
@@ -247,7 +249,3 @@ npm test
 [MIT](LICENSE) © 2026 Western Frost Eastern Drift contributors
 
 > Google Antigravity 与 DeepSeek / DeepSeek Harness 是各自所有者的商标。本项目为社区作品，与 Google、DeepSeek 官方无隶属关系。
-
----
-
-<p align="center"><a href="README.en.md">English</a> · 中文</p>

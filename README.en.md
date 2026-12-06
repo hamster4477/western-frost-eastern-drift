@@ -4,6 +4,8 @@
 
 **DSH Plugin** · A winter micro-migration for the DeepSeek Harness composer
 
+<sub><a href="README.md">中文</a> · English</sub>
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
 [![Version](https://img.shields.io/badge/version-0.1.0-b9cfe4.svg)](CHANGELOG.md)
@@ -248,7 +250,3 @@ Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` fro
 [MIT](LICENSE) © 2026 Western Frost Eastern Drift contributors
 
 > Google Antigravity and DeepSeek / DeepSeek Harness are trademarks of their respective owners. This is a community project, not affiliated with Google or DeepSeek.
-
----
-
-<p align="center"><a href="README.md">中文</a> · English</p>
