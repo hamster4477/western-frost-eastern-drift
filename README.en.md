@@ -39,6 +39,7 @@ Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this rep
 Light and heavy snowfall, a pile that really builds up on the composer's top edge and melts as you type, snowballs you can roll with the pointer, two- and three-tier snowmen, and snowman stacking. Everything renders locally on canvas: no network, no session data.
 
 <a id="install"></a>
+
 <details>
 <summary>🚀 Install (CLI / local checkout / offline tarball)</summary>
 
@@ -81,6 +82,7 @@ Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
 </details>
 
 <a id="features"></a>
+
 <details>
 <summary>✨ Features &amp; interactions</summary>
 
@@ -120,6 +122,7 @@ Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
 </details>
 
 <a id="config"></a>
+
 <details>
 <summary>Full configuration and project layout</summary>
 
@@ -183,6 +186,7 @@ npm test
 </details>
 
 <a id="limits"></a>
+
 <details>
 <summary>📊 Limits and known issues</summary>
 
@@ -207,6 +211,7 @@ It **does not** modify your draft, read conversation text, make network requests
 </details>
 
 <a id="faq"></a>
+
 <details>
 <summary>❓ FAQ</summary>
 
@@ -225,6 +230,7 @@ Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` fro
 </details>
 
 <a id="version"></a>
+
 <details>
 <summary>🗂 Version &amp; credits</summary>
 

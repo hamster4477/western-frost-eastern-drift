@@ -40,6 +40,7 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 细雪、大雪两档任选；雪会真的落在输入框上沿堆起来，随打字融化；按住积雪能搓雪球，堆出两层 / 三层礼帽雪人，甚至雪人叠罗汉。全部渲染在本地 Canvas，不联网、不读会话内容。
 
 <a id="install"></a>
+
 <details>
 <summary>🚀 安装方式（命令行 / 本地目录 / 离线包）</summary>
 
@@ -82,6 +83,7 @@ Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
 </details>
 
 <a id="features"></a>
+
 <details>
 <summary>✨ 特性与交互</summary>
 
@@ -121,6 +123,7 @@ Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
 </details>
 
 <a id="config"></a>
+
 <details>
 <summary>展开完整配置项与目录结构</summary>
 
@@ -184,6 +187,7 @@ npm test
 </details>
 
 <a id="limits"></a>
+
 <details>
 <summary>📊 性能参数与已知边界</summary>
 
@@ -208,6 +212,7 @@ npm test
 </details>
 
 <a id="faq"></a>
+
 <details>
 <summary>❓ 常见问题</summary>
 
@@ -226,6 +231,7 @@ npm test
 </details>
 
 <a id="version"></a>
+
 <details>
 <summary>🗂 版本与致谢</summary>
 
