@@ -2,43 +2,87 @@
 
 # ❄️ Western Frost Eastern Drift
 
-**A winter micro-migration for the DeepSeek Harness composer**
-
-**中文名:** 细雪冻渐 · **npm:** `dsh-frost-snow`
+**DSH Plugin** · A winter micro-migration for the DeepSeek Harness composer
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
-[![Version](https://img.shields.io/badge/version-1.0.0-b9cfe4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.1.0-b9cfe4.svg)](CHANGELOG.md)
 
 > *"Chinese learning as the body, Western frost as the application."*
 > A cyber-era "Westward learning, eastward drift" that happens right above the prompt box.
 
 </div>
 
-Google Antigravity quietly dusted its input box with a winter-limited "Frost & Snow Dust". So that **DeepSeek Harness (DSH)** users staring at a terminal at midnight while an agent runs don't miss the romance, this plugin brings the same idea across ecosystems — with a restrained, canvas-only take on seasonal ambience.
-
 <p align="center">
   <img src="docs/preview.svg" alt="Snow drifting above the composer, a snow pile along its top edge, and a two-tier snowman wearing a scarf and top hat" width="640">
 </p>
 
-<p align="center"><sub>Hand-drawn illustration (<code>docs/preview.svg</code>), not a screenshot. Enable the plugin to see the real thing.</sub></p>
+<p align="center"><sub>Illustration of the effect (<code>docs/preview.svg</code>), not a screen recording — install it to see the real thing.</sub></p>
+
+**One-line install:**
+
+```bash
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+```
+
+Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this repository, or paste the package name `dsh-frost-snow`. Requires DSH **0.2.2-rc.5+**.
 
 <p align="center">
-  <a href="#install"><b>🚀 Install</b></a> ·
+  <a href="#install">🚀 Install</a> ·
   <a href="#features">✨ Features</a> ·
-  <a href="#usage">🕹️ Usage</a> ·
+  <a href="#config">⚙️ Config</a> ·
   <a href="#limits">📊 Limits</a> ·
   <a href="#faq">❓ FAQ</a> ·
-  <a href="#development">🛠️ Development</a> ·
-  <a href="#credits">🙏 Credits</a> ·
-  <a href="#license">📄 License</a>
+  <a href="#version">🗂 Version</a>
 </p>
 
----
+Light and heavy snowfall, a pile that really builds up on the composer's top edge and melts as you type, snowballs you can roll with the pointer, two- and three-tier snowmen, and snowman stacking. Everything renders locally on canvas: no network, no session data.
+
+<a id="install"></a>
+<details>
+<summary>🚀 Install (CLI / local checkout / offline tarball)</summary>
+
+### CLI (recommended)
+
+```bash
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+```
+
+Replace `desktop` with your profile (Web usually uses `web`). The command installs the package and selects its bundle; **Plugins** should then list **Western Frost Eastern Drift**.
+
+### Local checkout (for development)
+
+1. `git clone https://github.com/hamster4477/western-frost-eastern-drift.git`
+2. Open DSH → **Settings → Plugins → Add plugin** and pick the repository root.
+3. Enable **Western Frost Eastern Drift**. No restart needed; the snowflake button appears next to the composer.
+
+A local directory is linked, not copied: edit `client.js`, refresh the page, and the change is live.
+
+### Offline tarball
+
+Download `dsh-frost-snow-0.1.0.tgz` from [Releases](https://github.com/hamster4477/western-frost-eastern-drift/releases), then:
+
+```bash
+dsh plugin --profile desktop add "file:/absolute/path/dsh-frost-snow-0.1.0.tgz"
+```
+
+Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
+
+</details>
+
+<details>
+<summary>📜 Name &amp; design</summary>
+
+- **West (the reference)**: silicon-valley micro-interaction restraint — slow snow, thin frost, no full-screen blizzard widget.
+- **East (the graft)**: non-invasive integration into DSH; no core settings touched, no inference resources taken, just one `<canvas>` in `shell.overlay`.
+- **Snow dust**: multi-depth flakes on their own canvas, each with its own radius, alpha, phase and sinusoidal drift; light mode keeps roughly **68–155 flakes** by viewport area.
+- **Frost gradient**: the snow on the composer's top edge is not a texture — it is **pixel-by-pixel accumulation**, settling at the angle of repose, melting as you type, with independent hoarfrost in each corner.
+
+</details>
 
 <a id="features"></a>
-
-## ✨ Features
+<details>
+<summary>✨ Features &amp; interactions</summary>
 
 ### Two snowfall modes
 
@@ -48,82 +92,99 @@ Google Antigravity quietly dusted its input box with a winter-limited "Frost & S
 | **Heavy** | ~210–430 | 3 (+ near-field rotating snow crystals) | Watching it snow, or filling the composer fast |
 | **Off** | 0 | — | Focus mode |
 
-### Accumulated snow, not a texture
+### Accumulated snow
 
 - Flakes collide with `[data-composer-card]` and settle with mass conservation: 4 px buckets plus an angle-of-repose (0.42) relaxation, capped at 16.5 px.
-- The pile follows the composer's rounded outline as the layout moves or scales between the new-session home and an active conversation.
+- The pile follows the composer's rounded outline as the layout moves or scales.
 - Typing thaws the pile and frost slightly and pops white specks; pressing Enter gives a larger melt pulse.
-- Each of the four corners grows its own hoarfrost — layered frost haze, high-resolution ice-needle cracks, feathery rosettes and fine crystals, never mirrored.
+- Each of the four corners grows its own hoarfrost — layered haze, ice-needle cracks and feathery rosettes, never mirrored.
 
 ### Snow you can play with
 
 | Action | Result |
 | --- | --- |
 | Press and rub sideways on the snow ridge | Rolls a snowball that grows with distance (max radius 20.5 px) |
-| Release | A gentle throw; gravity, spin and friction can roll it off the screen |
+| Release | A gentle throw; gravity and friction can roll it off the screen |
 | Drop a small ball onto a bigger one (ratio 0.42–0.88) | A **two-tier snowman** |
 | Add a third, smaller ball (or place the two-tier on a bigger base) | A **three-tier snowman** with a top hat and a randomly coloured scarf |
 | Drag one snowman onto another's head | **Snowman stacking** with joint coupling and damped-spring sway |
 | Stack too tall or top-heavy | It never vanishes: it leans, rotates and tumbles off the screen |
 | Double-click a snowman | Melts into snow dust |
 
-### Restraint and performance
+### Restraint & privacy
 
-- The overlay canvas sets `pointer-events: none` and never blocks clicks, selection or dragging. Snowman hit-testing listens on `window` and only reacts when you actually touch snow.
-- `visibilitychange` stops `requestAnimationFrame` in a background tab and resets the clock on return — no time jump.
-- Honours `prefers-reduced-motion: reduce`: flakes stop drifting and the scene stays still.
-- Device pixel ratio capped at 2, flakes drawn from offscreen sprites, at most 20 snowballs — the GPU stays available for inference.
+- The overlay canvas sets `pointer-events: none` and never blocks clicks, selection or dragging.
+- `visibilitychange` stops `requestAnimationFrame` in a background tab; `prefers-reduced-motion` freezes the flakes.
+- No network requests, no telemetry, no session data. The only persistence is the appearance preference in `localStorage`.
 
-### Native look
+</details>
 
-- The snowflake button on the right of the composer uses DSH's sizing, type scale and `--dsw-*` design tokens.
-- Light and dark themes are both handled: cool white flakes and pale ice rims in dark mode, low-saturation crystals in light mode so nothing disappears into white.
+<a id="config"></a>
+<details>
+<summary>Full configuration and project layout</summary>
 
-### Privacy
+### Configuration
 
-No network requests, no session data read or uploaded, nothing written into the session log. The only persistence is the appearance preference in `localStorage`:
+| Setting | Where | Values |
+| --- | --- | --- |
+| Snowfall mode | Snowflake button at the composer / settings card | Off · Light · Heavy |
+| Composer frost | Settings → General → 细雪冻渐 / plugin details | On / off |
+| Winter months only | Same | Snow only Dec–Feb; otherwise treated as off |
+| Clear snow and snowmen | Same | Removes the current pile and snowmen |
+| Appearance preference | Browser `localStorage` | Key `dsh.xixue-dongjian.v1`, shape below |
 
 ```json
 { "mode": "light", "lastActive": "light", "frost": true, "seasonalOnly": false }
 ```
 
-Key: `dsh.xixue-dongjian.v1`.
-
-<a id="install"></a>
-
-## 🚀 Install
-
-**Requires** a DSH build that provides the `shell.overlay`, `conversation.input.right`, `settings.general.item` and `plugins.detail.section` slots. Verified on **0.2.2-rc.5** (Desktop and Web).
-
-### From a local checkout (recommended for development)
-
-1. `git clone https://github.com/hamster4477/western-frost-eastern-drift.git`
-2. Open DSH → **Settings → Plugins → Add plugin** and pick the repository root.
-3. Enable **Western Frost Eastern Drift** in the Plugins list. No restart needed; the snowflake button appears next to the composer.
-
-A local directory is linked, not copied: edit `client.js`, refresh the page, and the change is live.
-
-### From npm (once published)
-
-Use the package name in **Add plugin**:
+### Project layout
 
 ```text
-dsh-frost-snow
+western-frost-eastern-drift/
+├─ client.js            # the whole browser implementation (canvas, physics, UI)
+├─ index.js             # host entry; only exists to mount a plugin row
+├─ cordis.patch.yml     # bundle patch inserting the dsh-frost-snow row
+├─ package.json         # manifest with dsh.bundle / dsh.client
+├─ icon.svg             # plugin icon
+├─ locale/              # list/detail titles, descriptions and detail doc paths
+├─ docs/                # DETAIL.md (detail image) and preview.svg
+└─ scripts/validate.mjs # npm test: manifest, assets, syntax, id and dictionary parity
 ```
 
-<a id="usage"></a>
+### Build and check
 
-## 🕹️ Usage
+**There is no build step.** `client.js` is the browser module itself: it registers a lazy factory through `window.__ModuleLoader__.load({ id, factory })`, and `require('react')` comes from the host module table. Edit and refresh (or let HMR reload it).
 
-- **Snowflake button at the right of the composer**: left-click toggles light ↔ heavy; right-click pauses/resumes. The label shows Light snow, Heavy snow or Snow off.
-- **Settings → General → Western Frost Eastern Drift**: full card — off / light / heavy, the composer-frost switch, "winter months only" (Dec–Feb), and "clear snow and snowmen".
-- **Plugins → Western Frost Eastern Drift details**: the same card; changes apply and persist immediately.
+UI copy lives in the `STRINGS.zh` / `STRINGS.en` dictionaries at the top of `client.js`; `npm test` checks that both dictionaries share the same keys and that every key a component references exists.
 
-> Tip: switch to Heavy, leave the composer near the bottom of the screen for ten seconds or so, then rub the ridge to start rolling snowballs.
+```bash
+npm test
+```
+
+### Code map
+
+| Section | Contents |
+| --- | --- |
+| persistent reactive state | preference storage, store, `useStore` |
+| math & noise helpers | winter window, theme detection, damping and noise |
+| offscreen snow sprites | pre-rendered flake sprites |
+| hoarfrost generator | corner crystals and ice-needle cracks |
+| composer card geometry tracking | rounded `[data-composer-card]` outline |
+| physical constants | pile and rigid-body parameters |
+| Forward-Kinematics snowman geometry | snowman joints in world space |
+| snowball / snowman / toppling | merging, stacking, toppling |
+| pointer interaction | rubbing, throwing, hit testing |
+| typing-driven melt | thaw and popping specks |
+| rendering | frost, pile, snowballs, snowmen |
+| main animation loop | physics step and drawing |
+| DSH UI controls / styles | native-looking controls and `--dsw-*` styles |
+| apply | slot and dictionary registration with cleanup |
+
+</details>
 
 <a id="limits"></a>
-
-## 📊 Limits
+<details>
+<summary>📊 Limits and known issues</summary>
 
 | Item | Value |
 | --- | --- |
@@ -143,9 +204,11 @@ It **does not** modify your draft, read conversation text, make network requests
 - Only verified on the Chromium-based DSH Desktop and Web builds. Firefox/Safari should work in principle but are untested.
 - Heavy mode can drop frames on low-end integrated graphics; switch to Light or Off.
 
-<a id="faq"></a>
+</details>
 
-## ❓ FAQ
+<a id="faq"></a>
+<details>
+<summary>❓ FAQ</summary>
 
 **No snow?**
 Check that the plugin is enabled, the button doesn't read Snow off, "winter months only" isn't on outside Dec–Feb, and the OS "reduce motion" setting isn't freezing the flakes (expected behaviour).
@@ -159,43 +222,17 @@ No. It never intercepts keyboard events, never calls `preventDefault`, and never
 **How do I remove it completely?**
 Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` from `localStorage`.
 
-<a id="development"></a>
+</details>
 
-## 🛠️ Development
+<a id="version"></a>
+<details>
+<summary>🗂 Version &amp; credits</summary>
 
-```text
-western-frost-eastern-drift/
-├─ client.js            # the whole browser implementation (canvas, physics, UI)
-├─ index.js             # host entry; only exists to mount a plugin row
-├─ cordis.patch.yml     # bundle patch inserting the dsh-frost-snow row
-├─ package.json         # manifest with dsh.bundle / dsh.client
-├─ icon.svg             # plugin icon
-├─ locale/              # list/detail titles, descriptions and detail doc paths
-├─ docs/                # DETAIL.md (detail image) and preview.svg
-└─ scripts/validate.mjs # npm test: manifest, assets, syntax, id consistency
-```
+- Current version **0.1.0**, the first public release; see [CHANGELOG.md](CHANGELOG.md).
+- Inspired by Google Antigravity's **Frost & Snow Dust**.
+- Thanks to DeepSeek Harness for the `shell.overlay`, `conversation.input.right`, `settings.general.item` and `plugins.detail.section` extension points.
 
-**There is no build step.** `client.js` is the browser module itself: it registers a lazy factory through `window.__ModuleLoader__.load({ id, factory })`, and `require('react')` comes from the host module table. Edit and refresh (or let HMR reload it).
-
-UI copy lives in the `STRINGS.zh` / `STRINGS.en` dictionaries at the top of `client.js`; `npm test` checks that both dictionaries share the same keys and that every key a component references exists.
-
-```bash
-npm test
-```
-
-The check verifies that the package name matches in `package.json`, `cordis.patch.yml` and `client.js`, that locales and detail documents exist, that the icon and images stay within size limits, and that `index.js` / `client.js` parse.
-
-**Code map** (matching the section comments in `client.js`): reactive store → math helpers → offscreen sprites → hoarfrost generator → composer geometry → physics constants → snowman forward kinematics → snowball/snowman/toppling → pointer interaction → typing melt → rendering → main loop → DSH controls/styles → slot registration.
-
-<a id="credits"></a>
-
-## 🙏 Credits
-
-- Inspired by Google Antigravity's **Frost & Snow Dust**, and by the product instinct that ambience can stay restrained.
-- Thanks to **DeepSeek Harness** for the non-invasive extension points.
-- Thanks to everyone who looks up from a finished agent run and watches the snow for a moment.
-
-<a id="license"></a>
+</details>
 
 ## 📄 License
 
