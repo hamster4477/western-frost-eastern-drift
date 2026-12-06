@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Western Frost Eastern Drift",
-    "description": "Antigravity-inspired winter ambience for the composer: multi-depth snowfall above the prompt, a snow pile that builds up pixel by pixel from real collisions along the composer's top edge, and hoarfrost in all four corners. Rub the snow ridge to roll a snowball, stack two or three tiers into a snowman with a top hat, and stack snowmen on each other. Controls live on the snowflake button on the right side of the composer, in Settings → General → 细雪冻渐, and in the section below. Everything is drawn locally on canvas: no network access, no session data leaves the page.",
+    "description": "Antigravity-inspired winter ambience for the composer: multi-depth snowfall above the prompt, a snow pile that builds up pixel by pixel from real collisions along the composer's top edge, and hoarfrost in all four corners. Rub the snow ridge to roll a snowball, stack two or three tiers into a snowman with a top hat, and stack snowmen on each other. Controls live on the snowflake button on the right side of the composer, in Settings → General → Western Frost Eastern Drift, and in the section below. Everything is drawn locally on canvas: no network access, no session data leaves the page.",
     "detail": "docs/DETAIL.md"
   }
 }

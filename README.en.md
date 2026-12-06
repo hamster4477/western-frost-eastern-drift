@@ -23,7 +23,20 @@ Google Antigravity quietly dusted its input box with a winter-limited "Frost & S
 
 <p align="center"><sub>Hand-drawn illustration (<code>docs/preview.svg</code>), not a screenshot. Enable the plugin to see the real thing.</sub></p>
 
+<p align="center">
+  <a href="#install"><b>🚀 Install</b></a> ·
+  <a href="#features">✨ Features</a> ·
+  <a href="#usage">🕹️ Usage</a> ·
+  <a href="#limits">📊 Limits</a> ·
+  <a href="#faq">❓ FAQ</a> ·
+  <a href="#development">🛠️ Development</a> ·
+  <a href="#credits">🙏 Credits</a> ·
+  <a href="#license">📄 License</a>
+</p>
+
 ---
+
+<a id="features"></a>
 
 ## ✨ Features
 
@@ -74,7 +87,9 @@ No network requests, no session data read or uploaded, nothing written into the 
 { "mode": "light", "lastActive": "light", "frost": true, "seasonalOnly": false }
 ```
 
-Key: `dsh.xixue-dongjian.v1` (the pinyin key is kept for compatibility with the pre-release package).
+Key: `dsh.xixue-dongjian.v1`.
+
+<a id="install"></a>
 
 ## 🚀 Install
 
@@ -96,17 +111,17 @@ Use the package name in **Add plugin**:
 dsh-frost-snow
 ```
 
-### Migrating from the pre-release
-
-The local package `@local/xixue-dongjian` is the same code under a different name. Disable the old row before enabling this one, otherwise two canvases will draw two snowfall layers. Preferences carry over.
+<a id="usage"></a>
 
 ## 🕹️ Usage
 
-- **Snowflake button at the right of the composer**: left-click toggles light ↔ heavy; right-click pauses/resumes. The label shows 细雪 (Light), 大雪 (Heavy) or 停雪 (Off).
-- **Settings → General → 细雪冻渐**: full card — off / light / heavy, the composer-frost switch, "winter months only" (Dec–Feb), and "clear snow and snowmen".
+- **Snowflake button at the right of the composer**: left-click toggles light ↔ heavy; right-click pauses/resumes. The label shows Light snow, Heavy snow or Snow off.
+- **Settings → General → Western Frost Eastern Drift**: full card — off / light / heavy, the composer-frost switch, "winter months only" (Dec–Feb), and "clear snow and snowmen".
 - **Plugins → Western Frost Eastern Drift details**: the same card; changes apply and persist immediately.
 
 > Tip: switch to Heavy, leave the composer near the bottom of the screen for ten seconds or so, then rub the ridge to start rolling snowballs.
+
+<a id="limits"></a>
 
 ## 📊 Limits
 
@@ -124,14 +139,16 @@ It **does not** modify your draft, read conversation text, make network requests
 
 **Known limitations**
 
-- UI copy is Chinese-only for now; `locale/en.json` covers the plugin list title, description and detail image. Full i18n is on the roadmap.
+- UI copy ships in Chinese and English and follows the DSH Language setting; other languages fall back to English.
 - Only verified on the Chromium-based DSH Desktop and Web builds. Firefox/Safari should work in principle but are untested.
 - Heavy mode can drop frames on low-end integrated graphics; switch to Light or Off.
+
+<a id="faq"></a>
 
 ## ❓ FAQ
 
 **No snow?**
-Check that the plugin is enabled, the button doesn't read 停雪, "winter months only" isn't on outside Dec–Feb, and the OS "reduce motion" setting isn't freezing the flakes (expected behaviour).
+Check that the plugin is enabled, the button doesn't read Snow off, "winter months only" isn't on outside Dec–Feb, and the OS "reduce motion" setting isn't freezing the flakes (expected behaviour).
 
 **No pile on the composer?**
 Flakes must actually land on the composer's top edge. Heavy mode fills it much faster; also check that composer frost is enabled.
@@ -141,6 +158,8 @@ No. It never intercepts keyboard events, never calls `preventDefault`, and never
 
 **How do I remove it completely?**
 Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` from `localStorage`.
+
+<a id="development"></a>
 
 ## 🛠️ Development
 
@@ -166,19 +185,15 @@ The check verifies that the package name matches in `package.json`, `cordis.patc
 
 **Code map** (matching the section comments in `client.js`): reactive store → math helpers → offscreen sprites → hoarfrost generator → composer geometry → physics constants → snowman forward kinematics → snowball/snowman/toppling → pointer interaction → typing melt → rendering → main loop → DSH controls/styles → slot registration.
 
-## 🗺️ Roadmap
-
-- [ ] Full UI i18n (English / Japanese)
-- [ ] Quality presets and a manual particle count
-- [ ] More snowman accessories and palettes
-- [ ] Automatic seasonal switching
-- [ ] Touch gestures for rolling snowballs
+<a id="credits"></a>
 
 ## 🙏 Credits
 
 - Inspired by Google Antigravity's **Frost & Snow Dust**, and by the product instinct that ambience can stay restrained.
 - Thanks to **DeepSeek Harness** for the non-invasive extension points.
 - Thanks to everyone who looks up from a finished agent run and watches the snow for a moment.
+
+<a id="license"></a>
 
 ## 📄 License
 

@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2026-12-06
 
 First public release of **Western Frost Eastern Drift** as the `dsh-frost-snow`
-plugin package (formerly the local-only `@local/xixue-dongjian` package).
+plugin package.
 
 ### Added
 
@@ -30,3 +30,5 @@ plugin package (formerly the local-only `@local/xixue-dongjian` package).
   support, and `visibilitychange` suspension.
 - `docs/DETAIL.md` / `docs/DETAIL.zh.md` feature image and a validation script
   (`npm test`) for manifest, asset and module-id consistency.
+- Chinese and English runtime dictionaries for the composer pill and the settings
+  card, following the DSH Language setting.

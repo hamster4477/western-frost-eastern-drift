@@ -22,9 +22,52 @@ window.__ModuleLoader__.load({
     const h = React.createElement;
 
     const PLUGIN_ID = 'dsh-frost-snow';
-    // Legacy storage key: kept unchanged so preferences survive the rename
-    // from the pre-release @local/xixue-dongjian package.
+    // Legacy storage key: kept so saved preferences survive package renames.
     const STORAGE_KEY = 'dsh.xixue-dongjian.v1';
+    const LOCALE_NS = 'dsh-frost-snow';
+
+    // Runtime UI copy, registered into the client locale service so the
+    // composer pill and the settings card follow the app language.
+    const STRINGS = {
+      zh: {
+        'mode.off': '关闭',
+        'mode.light': '小雪 · 细雪',
+        'mode.heavy': '大雪 · 漫雪',
+        'toggle.off': '停雪',
+        'toggle.light': '细雪',
+        'toggle.heavy': '大雪',
+        'toggle.title.off': '细雪冻渐：已暂停飘雪 · 左键恢复',
+        'toggle.title.light': '细雪冻渐：当前细雪（反重力风）· 左键切换大雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉',
+        'toggle.title.heavy': '细雪冻渐：当前大雪（全屏漫雪）· 左键切回细雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉',
+        'settings.title': '细雪冻渐',
+        'settings.desc': '切换小雪或大雪；积雪由落雪物理累积并随打字缓融。在积雪上揉搓可搓雪球，支持两层/三层礼帽雪人以及雪人叠罗汉（叠太高会真实倾倒翻滚下去）。',
+        'settings.intensity': '降雪强度',
+        'frost.on': '对话框冰冻：已开启',
+        'frost.off': '对话框冰冻：已关闭',
+        'season.on': '仅冬季生效（12–2月）',
+        'season.off': '全年随时生效',
+        'reset': '清空积雪与雪人',
+      },
+      en: {
+        'mode.off': 'Off',
+        'mode.light': 'Light · Snow dust',
+        'mode.heavy': 'Heavy · Snowfall',
+        'toggle.off': 'Snow off',
+        'toggle.light': 'Light snow',
+        'toggle.heavy': 'Heavy snow',
+        'toggle.title.off': 'Western Frost Eastern Drift: snowfall paused · left-click to resume',
+        'toggle.title.light': 'Western Frost Eastern Drift: light snow (Antigravity style) · left-click for heavy snow · right-click to pause · rub the snow to roll snowballs and build two/three-tier snowmen',
+        'toggle.title.heavy': 'Western Frost Eastern Drift: heavy snow (full screen) · left-click for light snow · right-click to pause · rub the snow to roll snowballs and build two/three-tier snowmen',
+        'settings.title': 'Western Frost Eastern Drift',
+        'settings.desc': 'Switch between light and heavy snow. The pile builds up from real falling snow and melts as you type. Rub the snow to roll snowballs, build two- or three-tier snowmen with top hats, and stack them; tall towers lean and tumble.',
+        'settings.intensity': 'Snowfall intensity',
+        'frost.on': 'Composer frost: on',
+        'frost.off': 'Composer frost: off',
+        'season.on': 'Winter months only (Dec–Feb)',
+        'season.off': 'All year round',
+        'reset': 'Clear snow and snowmen',
+      },
+    };
 
     // ---- persistent reactive state -----------------------------------------
     const DEFAULT_PREFS = {
@@ -2644,17 +2687,18 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function ComposerSnowToggle({ store }) {
+    function ComposerSnowToggle({ store, t }) {
+      const tr = t || ((key) => STRINGS.zh[key] || key);
       const prefs = useStore(store);
       const isHeavy = prefs.mode === 'heavy';
       const isOff = prefs.mode === 'off';
 
-      const label = isOff ? '停雪' : isHeavy ? '大雪' : '细雪';
+      const label = isOff ? tr('toggle.off') : isHeavy ? tr('toggle.heavy') : tr('toggle.light');
       const title = isOff
-        ? '细雪冻渐：已暂停飘雪 · 左键恢复'
+        ? tr('toggle.title.off')
         : isHeavy
-          ? '细雪冻渐：当前大雪（全屏漫雪）· 左键切回细雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉'
-          : '细雪冻渐：当前细雪（反重力风）· 左键切换大雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉';
+          ? tr('toggle.title.heavy')
+          : tr('toggle.title.light');
 
       return h(
         'button',
@@ -2676,13 +2720,14 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function SnowSettingsCard({ store, compact }) {
+    function SnowSettingsCard({ store, compact, t }) {
+      const tr = t || ((key) => STRINGS.zh[key] || key);
       const prefs = useStore(store);
 
       const modes = [
-        { id: 'off', label: '关闭' },
-        { id: 'light', label: '小雪 · 细雪' },
-        { id: 'heavy', label: '大雪 · 漫雪' },
+        { id: 'off', label: tr('mode.off') },
+        { id: 'light', label: tr('mode.light') },
+        { id: 'heavy', label: tr('mode.heavy') },
       ];
 
       return h(
@@ -2694,16 +2739,16 @@ window.__ModuleLoader__.load({
           h(
             'div',
             { className: 'xxdj-settings-text' },
-            h('div', { className: 'xxdj-settings-title' }, '细雪冻渐'),
+            h('div', { className: 'xxdj-settings-title' }, tr('settings.title')),
             h(
               'div',
               { className: 'xxdj-settings-desc' },
-              '切换小雪或大雪；积雪由落雪物理累积并随打字缓融。在积雪上揉搓可搓雪球，支持两层/三层礼帽雪人以及雪人叠罗汉（叠太高会真实倾倒翻滚下去）。'
+              tr('settings.desc')
             )
           ),
           h(
             'div',
-            { className: 'xxdj-seg', role: 'radiogroup', 'aria-label': '降雪强度' },
+            { className: 'xxdj-seg', role: 'radiogroup', 'aria-label': tr('settings.intensity') },
             modes.map((m) =>
               h(
                 'button',
@@ -2731,7 +2776,7 @@ window.__ModuleLoader__.load({
               'aria-pressed': prefs.frost,
               onClick: () => { store.setFrost(!prefs.frost); },
             },
-            prefs.frost ? '对话框冰冻：已开启' : '对话框冰冻：已关闭'
+            tr(prefs.frost ? 'frost.on' : 'frost.off')
           ),
           h(
             'button',
@@ -2741,7 +2786,7 @@ window.__ModuleLoader__.load({
               'aria-pressed': prefs.seasonalOnly,
               onClick: () => { store.setSeasonalOnly(!prefs.seasonalOnly); },
             },
-            prefs.seasonalOnly ? '仅冬季生效（12–2月）' : '全年随时生效'
+            tr(prefs.seasonalOnly ? 'season.on' : 'season.off')
           ),
           h(
             'button',
@@ -2750,17 +2795,17 @@ window.__ModuleLoader__.load({
               className: 'xxdj-chip-btn',
               onClick: () => { store.resetFrost(); },
             },
-            '清空积雪与雪人'
+            tr('reset')
           )
         )
       );
     }
 
-    function PluginDetailControls({ store, subject }) {
+    function PluginDetailControls({ store, subject, t }) {
       if (!subject || subject.kind !== 'bundle' || !subject.pkg || subject.pkg.name !== PLUGIN_ID) {
         return null;
       }
-      return h(SnowSettingsCard, { store, compact: true });
+      return h(SnowSettingsCard, { store, compact: true, t });
     }
 
     // ---- scoped styles using native --dsw-* tokens -------------------------
@@ -2926,9 +2971,10 @@ body[data-ds-dark-theme] .xxdj-chip-btn.is-on {
 
     return {
       name: PLUGIN_ID,
-      inject: ['slots'],
+      inject: ['slots', 'locale'],
       apply(ctx) {
         const store = createStore();
+        ctx.effect(() => ctx.locale.register(LOCALE_NS, STRINGS), 'dsh-frost-snow: dictionaries');
         installStyles(ctx);
 
         ctx.slots.inject('shell.overlay', () =>
@@ -2937,6 +2983,7 @@ body[data-ds-dark-theme] .xxdj-chip-btn.is-on {
               name: 'shell.overlay',
               id: 'xixue-dongjian-overlay',
               order: 5,
+              locale: LOCALE_NS,
               inject: () => ({ store }),
             },
             SnowFrostOverlay
@@ -2949,6 +2996,7 @@ body[data-ds-dark-theme] .xxdj-chip-btn.is-on {
               name: 'conversation.input.right',
               id: 'xixue-dongjian-toggle',
               order: 15,
+              locale: LOCALE_NS,
               inject: () => ({ store }),
             },
             ComposerSnowToggle
@@ -2961,6 +3009,7 @@ body[data-ds-dark-theme] .xxdj-chip-btn.is-on {
               name: 'settings.general.item',
               id: 'xixue-dongjian-settings',
               order: 85,
+              locale: LOCALE_NS,
               inject: () => ({ store }),
             },
             SnowSettingsCard
@@ -2973,6 +3022,7 @@ body[data-ds-dark-theme] .xxdj-chip-btn.is-on {
               name: 'plugins.detail.section',
               id: 'xixue-dongjian-detail',
               order: 20,
+              locale: LOCALE_NS,
               inject: () => ({ store }),
             },
             PluginDetailControls

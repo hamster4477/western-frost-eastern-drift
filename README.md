@@ -22,16 +22,32 @@
 
 <p align="center"><sub>手绘示意图（<code>docs/preview.svg</code>），不是截图；真实效果请启用插件后查看。</sub></p>
 
+<p align="center">
+  <a href="#install"><b>🚀 安装</b></a> ·
+  <a href="#about">📜 简介</a> ·
+  <a href="#features">✨ 特性</a> ·
+  <a href="#usage">🕹️ 使用</a> ·
+  <a href="#limits">📊 性能</a> ·
+  <a href="#faq">❓ 常见问题</a> ·
+  <a href="#development">🛠️ 开发</a> ·
+  <a href="#credits">🙏 致谢</a> ·
+  <a href="#license">📄 许可证</a>
+</p>
+
 ---
+
+<a id="about"></a>
 
 ## 📜 何谓「细雪冻渐」？
 
-这不仅是一个谐音梗，更是一份严谨的技术规格说明书——「细雪冻渐」谐「西学东渐」，英文名 **Western Frost Eastern Drift** 即「西霜东渐」：
+这不仅是一个谐音梗，更是一份严谨的技术规格说明书：
 
 - **西学（取经）**：拆解硅谷前端在微交互与氛围感上的克制美学——雪要落得慢，霜要结得薄，拒绝全屏暴雪式“网页挂件”污染。
 - **东渐（落地）**：无侵入式嫁接进 DSH 工作台，不改核心配置、不抢推理资源，只在 `shell.overlay` 的一层 `<canvas>` 里营造季节感。
 - **细雪（Snow Dust）**：独立 Canvas 渲染的多景深雪尘，每颗雪粒有自己的粒径、透明度、相位与横向正弦漂移；细雪模式按视口面积维持约 **68–155 颗**，安静陪伴每一次思考。
 - **冻渐（Frost Gradient）**：落在输入框上沿的雪不是贴图，而是**逐像素累积的积雪**——按休止角坍塌成型、随打字缓慢消融，四角各自凝结霜花。
+
+<a id="features"></a>
 
 ## ✨ 特性
 
@@ -82,7 +98,9 @@
 { "mode": "light", "lastActive": "light", "frost": true, "seasonalOnly": false }
 ```
 
-键名 `dsh.xixue-dongjian.v1`（为兼容旧包保留了拼音键名）。
+键名 `dsh.xixue-dongjian.v1`。
+
+<a id="install"></a>
 
 ## 🚀 安装
 
@@ -104,9 +122,7 @@
 dsh-frost-snow
 ```
 
-### 从旧版迁移
-
-如果你之前用的是本地私包 `@local/xixue-dongjian`，它和本仓库是同一份代码，只是包名不同。启用新版前请先在 Plugins 里**停用旧条目**，避免两个 Canvas 叠加下双份的雪；外观偏好会沿用，不需要重新设置。
+<a id="usage"></a>
 
 ## 🕹️ 使用
 
@@ -115,6 +131,8 @@ dsh-frost-snow
 - **Plugins → 细雪冻渐详情页**：同一张控制卡片，改完即时生效并持久化。
 
 > 小提示：想快点堆雪人，切到「大雪」并让输入框在屏幕下方停留十几秒；积雪攒起来之后再去揉搓。
+
+<a id="limits"></a>
 
 ## 📊 性能与边界
 
@@ -132,9 +150,11 @@ dsh-frost-snow
 
 **已知限制**
 
-- 界面文案目前为中文；`locale/en.json` 只覆盖插件列表的标题、描述与详情图。完整 i18n 在路线图上。
+- 界面文案提供中文与英文两套，跟随 DSH 的 Language 设置；其他语言回退英文。
 - 只在 Chromium 内核的 DSH Desktop / Web 上验证过；Firefox / Safari 理论可用，但未做回归。
 - 大雪模式在低端集成显卡上可能掉帧，建议切回细雪或关闭。
+
+<a id="faq"></a>
 
 ## ❓ 常见问题
 
@@ -149,6 +169,8 @@ dsh-frost-snow
 
 **怎么彻底卸载？**
 在 Plugins 里停用或移除插件，然后清除 `localStorage` 中的 `dsh.xixue-dongjian.v1`。
+
+<a id="development"></a>
 
 ## 🛠️ 开发
 
@@ -195,19 +217,15 @@ npm test
 
 本地联调：用 Plugins → Add plugin 选择本仓库目录安装（会以 link 挂载），改动后刷新页面验证；提交前跑一次 `npm test`。
 
-## 🗺️ 路线图
-
-- [ ] 界面文案完整 i18n（英 / 日）
-- [ ] 性能档位（低 / 中 / 高）与手动粒子数
-- [ ] 更多雪人配件与配色
-- [ ] 季节自动切换（配合「仅冬季生效」）
-- [ ] 触屏手势优化（长按搓雪球）
+<a id="credits"></a>
 
 ## 🙏 致谢
 
 - 灵感来自 Google Antigravity 输入框上方的 **Frost & Snow Dust**，以及那份“氛围感可以很克制”的产品直觉。
 - 感谢 **DeepSeek Harness** 提供 `shell.overlay`、`conversation.input.right`、`settings.general.item` 与 `plugins.detail.section` 这些不侵入的扩展点。
 - 感谢每一位在深夜等 Agent 跑完、顺手抬头看雪的人。
+
+<a id="license"></a>
 
 ## 📄 许可证
 
