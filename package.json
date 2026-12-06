@@ -1,0 +1,61 @@
+{
+  "name": "dsh-frost-snow",
+  "version": "1.0.0",
+  "description": "细雪冻渐 — Antigravity-inspired snowfall, physically accumulated snow and interactive snowmen for the DeepSeek Harness composer.",
+  "type": "module",
+  "license": "MIT",
+  "author": "hamster4477",
+  "homepage": "https://github.com/hamster4477/dsh-frost-snow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hamster4477/dsh-frost-snow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamster4477/dsh-frost-snow/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek",
+    "deepseek-harness",
+    "snow",
+    "snowfall",
+    "frost",
+    "winter",
+    "canvas",
+    "decoration",
+    "antigravity"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  }
+}

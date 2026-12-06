@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="雪花落在输入框上沿积成雪堆，一只戴礼帽与围巾的两层雪人站在雪上">
+  <title>Frost &amp; Snow Dust: snowfall, a snow pile on the composer edge, and a two-tier snowman</title>
+  <defs>
+    <linearGradient id="fsSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08131f"/>
+      <stop offset="55%" stop-color="#102942"/>
+      <stop offset="100%" stop-color="#193a58"/>
+    </linearGradient>
+    <radialGradient id="fsGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#4a8fc9" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#2f6a9c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0b1d30" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fsSnow" cx="0.38" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="62%" stop-color="#f3f9ff"/>
+      <stop offset="100%" stop-color="#d3e6f8"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="640" height="300" fill="url(#fsSky)"/>
+  <ellipse cx="320" cy="300" rx="310" ry="170" fill="url(#fsGlow)"/>
+
+  <!-- ambient snowflakes -->
+  <g fill="#ffffff">
+    <circle cx="60" cy="58" r="2.4" opacity="0.85"/>
+    <circle cx="101" cy="120" r="1.6" opacity="0.6"/>
+    <circle cx="150" cy="38" r="1.2" opacity="0.5"/>
+    <circle cx="211" cy="88" r="2.2" opacity="0.8"/>
+    <circle cx="250" cy="150" r="1.4" opacity="0.55"/>
+    <circle cx="391" cy="48" r="1.8" opacity="0.7"/>
+    <circle cx="431" cy="94" r="2.6" opacity="0.85"/>
+    <circle cx="471" cy="158" r="1.5" opacity="0.6"/>
+    <circle cx="521" cy="68" r="2.2" opacity="0.8"/>
+    <circle cx="561" cy="130" r="1.3" opacity="0.5"/>
+    <circle cx="586" cy="198" r="2" opacity="0.75"/>
+    <circle cx="80" cy="200" r="1.7" opacity="0.6"/>
+    <circle cx="40" cy="150" r="1.2" opacity="0.45"/>
+    <circle cx="351" cy="70" r="1.1" opacity="0.45"/>
+    <circle cx="300" cy="44" r="1.6" opacity="0.6"/>
+    <circle cx="481" cy="28" r="1.2" opacity="0.5"/>
+    <circle cx="180" cy="168" r="1.3" opacity="0.5"/>
+    <circle cx="601" cy="38" r="1.9" opacity="0.7"/>
+    <circle cx="531" cy="248" r="2.3" opacity="0.8"/>
+    <circle cx="76" cy="258" r="2.1" opacity="0.75"/>
+    <circle cx="241" cy="270" r="1.5" opacity="0.55"/>
+    <circle cx="391" cy="272" r="2.2" opacity="0.7"/>
+    <circle cx="561" cy="278" r="1.4" opacity="0.5"/>
+    <circle cx="611" cy="150" r="1.5" opacity="0.55"/>
+  </g>
+
+  <!-- crystal snowflakes -->
+  <g fill="none" stroke="#dff2ff" stroke-width="1.2" stroke-linecap="round" opacity="0.7">
+    <path d="M250 98v12M244 101l12 6M256 101l-12 6"/>
+    <path d="M452 142v12M446 145l12 6M458 145l-12 6"/>
+    <path d="M110 80v10M105 83l10 5M115 83l-10 5"/>
+  </g>
+
+  <!-- composer card (dark theme surface) -->
+  <ellipse cx="320" cy="288" rx="196" ry="12" fill="#040b14" opacity="0.4"/>
+  <rect x="140" y="226" width="360" height="56" rx="16" fill="#17263a"/>
+  <rect x="140.5" y="226.5" width="359" height="55" rx="15.5" fill="none" stroke="#41648a" stroke-opacity="0.75"/>
+  <rect x="167" y="244" width="96" height="6" rx="3" fill="#61788f" opacity="0.9"/>
+  <rect x="167" y="258" width="150" height="6" rx="3" fill="#52687e" opacity="0.85"/>
+  <circle cx="468" cy="254" r="13" fill="#4f8fcc"/>
+  <path d="M463 254l10-4-3 9-2.4-3.6z" fill="#ffffff"/>
+
+  <!-- hoarfrost creeping inside the card corners -->
+  <g fill="none" stroke="#9fd0f5" stroke-width="1" stroke-linecap="round" opacity="0.4">
+    <path d="M152 240l-6-7M152 240l-9 2M152 240l2 9M146 236l-1-5M156 243l5 5"/>
+    <path d="M488 240l6-7M488 240l9 2M488 240l-2 9M494 236l1-5M484 243l-5 5"/>
+  </g>
+
+  <!-- snow pile accumulated on the composer's top edge -->
+  <path d="M134 228c10-12 24-16 38-11s22-5 36-6 20 8 34 7 20-9 34-9 20 9 34 9 20-8 34-8 20 8 34 8 20-7 34-7 22 6 34 9 16 7 24 13v8H134z" fill="#fbfdff"/>
+  <path d="M134 228c10-12 24-16 38-11s22-5 36-6 20 8 34 7 20-9 34-9 20 9 34 9 20-8 34-8 20 8 34 8 20-7 34-7 22 6 34 9 16 7 24 13" fill="none" stroke="#ffffff" stroke-opacity="0.65" stroke-width="2"/>
+  <path d="M136 233c70 4 300 4 368 0v4c-68 5-298 5-368 0z" fill="#0a1a2c" opacity="0.16"/>
+  <g fill="#e4f1fd" opacity="0.75">
+    <circle cx="196" cy="226" r="1.2"/>
+    <circle cx="262" cy="222" r="1.4"/>
+    <circle cx="392" cy="224" r="1.2"/>
+    <circle cx="470" cy="228" r="1.3"/>
+  </g>
+
+  <!-- snowman shadow -->
+  <ellipse cx="320" cy="234" rx="38" ry="5" fill="#0a1a2c" opacity="0.3"/>
+
+  <!-- snowman arms -->
+  <g fill="none" stroke="#6b4a2f" stroke-width="2.8" stroke-linecap="round">
+    <path d="M289 214c-10-5-18-10-25-18"/>
+    <path d="M271 202l-7-10M271 202l9-8"/>
+    <path d="M351 214c10-5 18-10 25-18"/>
+    <path d="M369 202l7-10M369 202l-9-8"/>
+  </g>
+
+  <!-- two-tier body -->
+  <circle cx="320" cy="202" r="34" fill="url(#fsSnow)"/>
+  <path d="M356 212a34 34 0 0 1-46 23 34 34 0 0 0 46-23z" fill="#c9dced" opacity="0.5"/>
+  <circle cx="320" cy="154" r="22" fill="url(#fsSnow)"/>
+  <path d="M343 162a22 22 0 0 1-30 13 22 22 0 0 0 30-13z" fill="#c9dced" opacity="0.45"/>
+
+  <!-- buttons -->
+  <g fill="#33475e" opacity="0.8">
+    <circle cx="320" cy="190" r="2.4"/>
+    <circle cx="320" cy="203" r="2.4"/>
+    <circle cx="320" cy="216" r="2.4"/>
+  </g>
+
+  <!-- scarf -->
+  <path d="M302 176c-8 11-2 21-10 30l9 3c7-10 2-21 9-31z" fill="#b8434c"/>
+  <rect x="300" y="170" width="40" height="9" rx="4.5" fill="#c84b54"/>
+  <rect x="312" y="170" width="4" height="9" fill="#f2d3d5" opacity="0.85"/>
+  <rect x="321" y="170" width="2.5" height="9" fill="#f2d3d5" opacity="0.7"/>
+  <path d="M293 202l9 3-1 4-9-3z" fill="#a63b44"/>
+
+  <!-- face -->
+  <g fill="#1b2a3b">
+    <circle cx="311" cy="148" r="2.4"/>
+    <circle cx="329" cy="148" r="2.4"/>
+  </g>
+  <path d="M320 152v8l17-4z" fill="#ef9b45"/>
+  <g fill="#2a3d52" opacity="0.55">
+    <circle cx="313" cy="164" r="1.3"/>
+    <circle cx="320" cy="166" r="1.3"/>
+    <circle cx="327" cy="164" r="1.3"/>
+  </g>
+
+  <!-- top hat -->
+  <rect x="295" y="128" width="50" height="6.5" rx="3.2" fill="#1b2a3b"/>
+  <rect x="305" y="106" width="30" height="24" rx="3" fill="#22354b"/>
+  <rect x="305" y="124" width="30" height="5.5" fill="#c84b54"/>
+
+  <!-- a snowball waiting to be stacked -->
+  <ellipse cx="436" cy="226" rx="13" ry="2.8" fill="#0a1a2c" opacity="0.25"/>
+  <circle cx="436" cy="214" r="12" fill="url(#fsSnow)"/>
+  <g fill="#dfeefa" opacity="0.9">
+    <circle cx="432" cy="209" r="1.3"/>
+    <circle cx="440" cy="217" r="1.1"/>
+    <circle cx="435" cy="219" r="1"/>
+  </g>
+</svg>
