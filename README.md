@@ -28,6 +28,7 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 
 <p align="center">
   <a href="#install">🚀 安装</a> ·
+  <a href="#about">📜 何谓</a> ·
   <a href="#features">✨ 特性</a> ·
   <a href="#config">⚙️ 配置</a> ·
   <a href="#limits">📊 性能</a> ·
@@ -36,6 +37,17 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 </p>
 
 细雪、大雪两档任选；雪会真的落在输入框上沿堆起来，随打字融化；按住积雪能搓雪球，堆出两层 / 三层礼帽雪人，甚至雪人叠罗汉。全部渲染在本地 Canvas，不联网、不读会话内容。
+
+<a id="about"></a>
+
+## 📜 何谓「细雪冻渐」？
+
+这不仅是一个谐音梗，更是一份严谨的技术规格说明书：
+
+- **西学（取经）**：拆解硅谷前端在微交互与氛围感上的克制美学——雪要落得慢，霜要结得薄，拒绝全屏暴雪式“网页挂件”污染。
+- **东渐（落地）**：无侵入式嫁接进 DSH 工作台，不改核心配置、不抢推理资源，只在 `shell.overlay` 的一层 `<canvas>` 里营造季节感。
+- **细雪（Snow Dust）**：独立 Canvas 渲染的多景深雪尘，每颗雪粒有自己的粒径、透明度、相位与横向正弦漂移；细雪模式按视口面积维持约 **68–155 颗**。
+- **冻渐（Frost Gradient）**：落在输入框上沿的雪不是贴图，而是**逐像素累积的积雪**——按休止角坍塌成型、随打字缓慢消融，四角各自凝结霜花。
 
 <a id="install"></a>
 
@@ -67,16 +79,6 @@ dsh plugin --profile desktop add "file:/绝对路径/dsh-frost-snow-0.1.0.tgz"
 ```
 
 Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
-
-</details>
-
-<details>
-<summary>📜 名字与设计</summary>
-
-- **西学（取经）**：拆解硅谷前端在微交互与氛围感上的克制美学——雪要落得慢，霜要结得薄，拒绝全屏暴雪式“网页挂件”污染。
-- **东渐（落地）**：无侵入式嫁接进 DSH 工作台，不改核心配置、不抢推理资源，只在 `shell.overlay` 的一层 `<canvas>` 里营造季节感。
-- **细雪（Snow Dust）**：独立 Canvas 渲染的多景深雪尘，每颗雪粒有自己的粒径、透明度、相位与横向正弦漂移；细雪模式按视口面积维持约 **68–155 颗**。
-- **冻渐（Frost Gradient）**：落在输入框上沿的雪不是贴图，而是**逐像素累积的积雪**——按休止角坍塌成型、随打字缓慢消融，四角各自凝结霜花。
 
 </details>
 

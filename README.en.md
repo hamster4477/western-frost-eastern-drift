@@ -29,6 +29,7 @@ Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this rep
 
 <p align="center">
   <a href="#install">🚀 Install</a> ·
+  <a href="#about">📜 Name</a> ·
   <a href="#features">✨ Features</a> ·
   <a href="#config">⚙️ Config</a> ·
   <a href="#limits">📊 Limits</a> ·
@@ -37,6 +38,17 @@ Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this rep
 </p>
 
 Light and heavy snowfall, a pile that really builds up on the composer's top edge and melts as you type, snowballs you can roll with the pointer, two- and three-tier snowmen, and snowman stacking. Everything renders locally on canvas: no network, no session data.
+
+<a id="about"></a>
+
+## 📜 What's in the name?
+
+The name is a pun on 西学东渐 — “Western learning spreading east”. Here, frost spreads east:
+
+- **West (the reference)**: silicon-valley micro-interaction restraint — slow snow, thin frost, no full-screen blizzard widget.
+- **East (the graft)**: non-invasive integration into DSH; no core settings touched, no inference resources taken, just one `<canvas>` in `shell.overlay`.
+- **Snow dust**: multi-depth flakes on their own canvas, each with its own radius, alpha, phase and sinusoidal drift; light mode keeps roughly **68–155 flakes** by viewport area.
+- **Frost gradient**: the snow on the composer's top edge is not a texture — it is **pixel-by-pixel accumulation**, settling at the angle of repose, melting as you type, with independent hoarfrost in each corner.
 
 <a id="install"></a>
 
@@ -68,16 +80,6 @@ dsh plugin --profile desktop add "file:/absolute/path/dsh-frost-snow-0.1.0.tgz"
 ```
 
 Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
-
-</details>
-
-<details>
-<summary>📜 Name &amp; design</summary>
-
-- **West (the reference)**: silicon-valley micro-interaction restraint — slow snow, thin frost, no full-screen blizzard widget.
-- **East (the graft)**: non-invasive integration into DSH; no core settings touched, no inference resources taken, just one `<canvas>` in `shell.overlay`.
-- **Snow dust**: multi-depth flakes on their own canvas, each with its own radius, alpha, phase and sinusoidal drift; light mode keeps roughly **68–155 flakes** by viewport area.
-- **Frost gradient**: the snow on the composer's top edge is not a texture — it is **pixel-by-pixel accumulation**, settling at the angle of repose, melting as you type, with independent hoarfrost in each corner.
 
 </details>
 
