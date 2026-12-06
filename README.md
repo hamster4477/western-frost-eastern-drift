@@ -10,8 +10,6 @@
 
 > 「中学为体，西学为霜」—— 一场发生在 Prompt 输入框上的赛博时代“西学东渐”。
 
-> 英文名 **Western Frost Eastern Drift**（「西霜东渐」） · npm 包名 **`dsh-frost-snow`**
-
 </div>
 
 大洋彼岸的 Google Antigravity 悄悄在输入框上方撒了一把冬季限定的「霜雪尘埃（Frost & Snow Dust）」。为了不让深夜盯终端、等 Agent 跑任务的 **DeepSeek Harness (DSH)** 用户错过这份冬日浪漫，我们秉持着开源极客 **“师夷长技以暖人心”** 的精神，完成了这次跨生态的 UI 迁徙——**细雪冻渐**。
