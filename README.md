@@ -16,9 +16,7 @@
   <img src="docs/preview.svg" alt="细雪落在输入框上方，上沿积起雪堆，一只戴围巾与礼帽的两层雪人站在雪上" width="640">
 </p>
 
-<p align="center"><sub>效果示意（<code>docs/preview.svg</code>），不是录屏；真实效果装上看。</sub></p>
-
-<!-- 实机录屏：录好后放 docs/demo.gif（或 webp），把上面的 img src 换掉即可。 -->
+<p align="center"><sub>效果示意（<code>docs/preview.svg</code>）。</sub></p>
 
 **一行安装：**
 

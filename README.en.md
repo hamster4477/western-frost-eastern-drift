@@ -17,7 +17,7 @@
   <img src="docs/preview.svg" alt="Snow drifting above the composer, a snow pile along its top edge, and a two-tier snowman wearing a scarf and top hat" width="640">
 </p>
 
-<p align="center"><sub>Illustration of the effect (<code>docs/preview.svg</code>), not a screen recording — install it to see the real thing.</sub></p>
+<p align="center"><sub>Illustration of the effect (<code>docs/preview.svg</code>).</sub></p>
 
 **One-line install:**
 
