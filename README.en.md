@@ -34,6 +34,7 @@ Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this rep
   <a href="#config">⚙️ Config</a> ·
   <a href="#limits">📊 Limits</a> ·
   <a href="#faq">❓ FAQ</a> ·
+  <a href="#credits">🙏 Credits</a> ·
   <a href="#version">🗂 Version</a>
 </p>
 
@@ -234,13 +235,19 @@ Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` fro
 <a id="version"></a>
 
 <details>
-<summary>🗂 Version &amp; credits</summary>
+<summary>🗂 Version</summary>
 
 - Current version **0.1.0**, the first public release; see [CHANGELOG.md](CHANGELOG.md).
-- Inspired by Google Antigravity's **Frost & Snow Dust**.
-- Thanks to DeepSeek Harness for the `shell.overlay`, `conversation.input.right`, `settings.general.item` and `plugins.detail.section` extension points.
 
 </details>
+
+<a id="credits"></a>
+
+## 🙏 Credits
+
+- Inspired by Google Antigravity's **Frost & Snow Dust**, and by the product instinct that ambience can stay restrained.
+- Thanks to **DeepSeek Harness** for the `shell.overlay`, `conversation.input.right`, `settings.general.item` and `plugins.detail.section` extension points.
+- Thanks to everyone who looks up from a finished agent run and watches the snow for a moment.
 
 ## 📄 License
 

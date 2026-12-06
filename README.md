@@ -33,6 +33,7 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
   <a href="#config">⚙️ 配置</a> ·
   <a href="#limits">📊 性能</a> ·
   <a href="#faq">❓ 常见问题</a> ·
+  <a href="#credits">🙏 致谢</a> ·
   <a href="#version">🗂 版本</a>
 </p>
 
@@ -233,13 +234,19 @@ npm test
 <a id="version"></a>
 
 <details>
-<summary>🗂 版本与致谢</summary>
+<summary>🗂 版本</summary>
 
 - 当前版本 **0.1.0**，首个公开版本；变更见 [CHANGELOG.md](CHANGELOG.md)。
-- 灵感来自 Google Antigravity 输入框上方的 Frost & Snow Dust。
-- 感谢 DeepSeek Harness 提供的 `shell.overlay`、`conversation.input.right`、`settings.general.item`、`plugins.detail.section` 扩展点。
 
 </details>
+
+<a id="credits"></a>
+
+## 🙏 致谢
+
+- 灵感来自 Google Antigravity 输入框上方的 **Frost & Snow Dust**，以及那份“氛围感可以很克制”的产品直觉。
+- 感谢 **DeepSeek Harness** 提供 `shell.overlay`、`conversation.input.right`、`settings.general.item` 与 `plugins.detail.section` 这些不侵入的扩展点。
+- 感谢每一位在深夜等 Agent 跑完、顺手抬头看雪的人。
 
 ## 📄 许可证
 
