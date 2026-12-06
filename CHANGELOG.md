@@ -6,8 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0] - 2026-12-06
 
-First public release as `dsh-frost-snow` (formerly the local-only
-`@local/xixue-dongjian` package).
+First public release of **Western Frost Eastern Drift** as the `dsh-frost-snow`
+plugin package (formerly the local-only `@local/xixue-dongjian` package).
 
 ### Added
 

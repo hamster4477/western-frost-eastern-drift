@@ -1,17 +1,17 @@
 {
   "name": "dsh-frost-snow",
   "version": "1.0.0",
-  "description": "细雪冻渐 — Antigravity-inspired snowfall, physically accumulated snow and interactive snowmen for the DeepSeek Harness composer.",
+  "description": "Western Frost Eastern Drift (细雪冻渐) — Antigravity-inspired snowfall, physically accumulated snow and interactive snowmen for the DeepSeek Harness composer.",
   "type": "module",
   "license": "MIT",
   "author": "hamster4477",
-  "homepage": "https://github.com/hamster4477/dsh-frost-snow#readme",
+  "homepage": "https://github.com/hamster4477/western-frost-eastern-drift#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hamster4477/dsh-frost-snow.git"
+    "url": "git+https://github.com/hamster4477/western-frost-eastern-drift.git"
   },
   "bugs": {
-    "url": "https://github.com/hamster4477/dsh-frost-snow/issues"
+    "url": "https://github.com/hamster4477/western-frost-eastern-drift/issues"
   },
   "keywords": [
     "dsh",
@@ -24,7 +24,9 @@
     "winter",
     "canvas",
     "decoration",
-    "antigravity"
+    "antigravity",
+    "snowman",
+    "western-frost-eastern-drift"
   ],
   "exports": {
     ".": "./index.js",

@@ -1,11 +1,13 @@
 <div align="center">
 
-# ❄️ Frost &amp; Snow Dust
+# ❄️ Western Frost Eastern Drift
 
 **A winter micro-migration for the DeepSeek Harness composer**
 
+**中文名:** 细雪冻渐 · **npm:** `dsh-frost-snow`
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/dsh-frost-snow)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
 [![Version](https://img.shields.io/badge/version-1.0.0-b9cfe4.svg)](CHANGELOG.md)
 
 > *"Chinese learning as the body, Western frost as the application."*
@@ -80,9 +82,9 @@ Key: `dsh.xixue-dongjian.v1` (the pinyin key is kept for compatibility with the 
 
 ### From a local checkout (recommended for development)
 
-1. `git clone https://github.com/hamster4477/dsh-frost-snow.git`
+1. `git clone https://github.com/hamster4477/western-frost-eastern-drift.git`
 2. Open DSH → **Settings → Plugins → Add plugin** and pick the repository root.
-3. Enable **Frost & Snow Dust** in the Plugins list. No restart needed; the snowflake button appears next to the composer.
+3. Enable **Western Frost Eastern Drift** in the Plugins list. No restart needed; the snowflake button appears next to the composer.
 
 A local directory is linked, not copied: edit `client.js`, refresh the page, and the change is live.
 
@@ -100,9 +102,9 @@ The local package `@local/xixue-dongjian` is the same code under a different nam
 
 ## 🕹️ Usage
 
-- **Snowflake button at the right of the composer**: left-click toggles light ↔ heavy; right-click pauses/resumes. The label shows the current mode (Light / Heavy / Off).
-- **Settings → General → Frost & Snow Dust**: full card — off / light / heavy, the composer-frost switch, "winter months only" (Dec–Feb), and "clear snow and snowmen".
-- **Plugins → Frost & Snow Dust details**: the same card; changes apply and persist immediately.
+- **Snowflake button at the right of the composer**: left-click toggles light ↔ heavy; right-click pauses/resumes. The label shows 细雪 (Light), 大雪 (Heavy) or 停雪 (Off).
+- **Settings → General → 细雪冻渐**: full card — off / light / heavy, the composer-frost switch, "winter months only" (Dec–Feb), and "clear snow and snowmen".
+- **Plugins → Western Frost Eastern Drift details**: the same card; changes apply and persist immediately.
 
 > Tip: switch to Heavy, leave the composer near the bottom of the screen for ten seconds or so, then rub the ridge to start rolling snowballs.
 
@@ -129,7 +131,7 @@ It **does not** modify your draft, read conversation text, make network requests
 ## ❓ FAQ
 
 **No snow?**
-Check that the plugin is enabled, the button doesn't read "Off", "winter months only" isn't on outside Dec–Feb, and the OS "reduce motion" setting isn't freezing the flakes (expected behaviour).
+Check that the plugin is enabled, the button doesn't read 停雪, "winter months only" isn't on outside Dec–Feb, and the OS "reduce motion" setting isn't freezing the flakes (expected behaviour).
 
 **No pile on the composer?**
 Flakes must actually land on the composer's top edge. Heavy mode fills it much faster; also check that composer frost is enabled.
@@ -143,7 +145,7 @@ Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` fro
 ## 🛠️ Development
 
 ```text
-dsh-frost-snow/
+western-frost-eastern-drift/
 ├─ client.js            # the whole browser implementation (canvas, physics, UI)
 ├─ index.js             # host entry; only exists to mount a plugin row
 ├─ cordis.patch.yml     # bundle patch inserting the dsh-frost-snow row
@@ -180,7 +182,7 @@ The check verifies that the package name matches in `package.json`, `cordis.patc
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Frost & Snow Dust contributors
+[MIT](LICENSE) © 2026 Western Frost Eastern Drift contributors
 
 > Google Antigravity and DeepSeek / DeepSeek Harness are trademarks of their respective owners. This is a community project, not affiliated with Google or DeepSeek.
 

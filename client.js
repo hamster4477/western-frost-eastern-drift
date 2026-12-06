@@ -1,5 +1,5 @@
 /*
- * 细雪冻渐 (Fine Snow, Gradual Frost) — DeepSeek Harness Client Plugin
+ * Western Frost Eastern Drift (细雪冻渐) — DeepSeek Harness Client Plugin
  *
  * Faithful Antigravity-inspired winter snowfall & progressive composer freezing:
  *   - 100% pure physical snow accumulation: every pixel of snow on the composer

@@ -1,14 +1,16 @@
 <div align="center">
 
-# ❄️ 细雪冻渐 · Frost &amp; Snow Dust
+# ❄️ 细雪冻渐 · Western Frost Eastern Drift
 
 **给 DeepSeek Harness 输入框的一场冬日微迁徙**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/dsh-frost-snow)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
 [![Version](https://img.shields.io/badge/version-1.0.0-b9cfe4.svg)](CHANGELOG.md)
 
 > 「中学为体，西学为霜」—— 一场发生在 Prompt 输入框上的赛博时代“西学东渐”。
+
+> 英文名 **Western Frost Eastern Drift**（「西霜东渐」） · npm 包名 **`dsh-frost-snow`**
 
 </div>
 
@@ -24,7 +26,7 @@
 
 ## 📜 何谓「细雪冻渐」？
 
-这不仅是一个谐音梗，更是一份严谨的技术规格说明书：
+这不仅是一个谐音梗，更是一份严谨的技术规格说明书——「细雪冻渐」谐「西学东渐」，英文名 **Western Frost Eastern Drift** 即「西霜东渐」：
 
 - **西学（取经）**：拆解硅谷前端在微交互与氛围感上的克制美学——雪要落得慢，霜要结得薄，拒绝全屏暴雪式“网页挂件”污染。
 - **东渐（落地）**：无侵入式嫁接进 DSH 工作台，不改核心配置、不抢推理资源，只在 `shell.overlay` 的一层 `<canvas>` 里营造季节感。
@@ -88,9 +90,9 @@
 
 ### 方式一：从本地目录安装（推荐自用与开发）
 
-1. `git clone https://github.com/hamster4477/dsh-frost-snow.git`，或直接下载仓库压缩包解压。
+1. `git clone https://github.com/hamster4477/western-frost-eastern-drift.git`，或直接下载仓库压缩包解压。
 2. 打开 DSH → **Settings → Plugins → Add plugin**，选择仓库根目录。
-3. 在 Plugins 列表里启用 **Frost & Snow Dust**，无需重启，回到主对话界面即可看到输入框旁边的雪花按钮。
+3. 在 Plugins 列表里启用 **细雪冻渐**，无需重启，回到主对话界面即可看到输入框旁边的雪花按钮。
 
 本地目录安装是以链接（link）方式挂载的：之后修改 `client.js`，刷新页面就能看到改动。
 
@@ -110,7 +112,7 @@ dsh-frost-snow
 
 - **输入框右侧的雪花按钮**：左键在「细雪 ↔ 大雪」之间切换；右键暂停 / 恢复。按钮文案会显示当前状态（细雪 / 大雪 / 停雪）。
 - **Settings → General → 细雪冻渐**：完整控制卡片，包含关闭 / 小雪 / 大雪、对话框冰冻开关、仅冬季生效（12–2 月）、清空积雪与雪人。
-- **Plugins → Frost & Snow Dust 详情页**：同一张控制卡片，改完即时生效并持久化。
+- **Plugins → 细雪冻渐详情页**：同一张控制卡片，改完即时生效并持久化。
 
 > 小提示：想快点堆雪人，切到「大雪」并让输入框在屏幕下方停留十几秒；积雪攒起来之后再去揉搓。
 
@@ -151,7 +153,7 @@ dsh-frost-snow
 ## 🛠️ 开发
 
 ```text
-dsh-frost-snow/
+western-frost-eastern-drift/
 ├─ client.js            # 浏览器端全部实现（Canvas 渲染、物理、交互、设置卡片）
 ├─ index.js             # Host 入口，仅用于挂载一个插件行
 ├─ cordis.patch.yml     # Bundle 补丁：插入 dsh-frost-snow 行
@@ -209,7 +211,7 @@ npm test
 
 ## 📄 许可证
 
-[MIT](LICENSE) © 2026 细雪冻渐 contributors
+[MIT](LICENSE) © 2026 Western Frost Eastern Drift contributors
 
 > Google Antigravity 与 DeepSeek / DeepSeek Harness 是各自所有者的商标。本项目为社区作品，与 Google、DeepSeek 官方无隶属关系。
 
