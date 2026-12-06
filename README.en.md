@@ -177,6 +177,8 @@ western-frost-eastern-drift/
 
 **There is no build step.** `client.js` is the browser module itself: it registers a lazy factory through `window.__ModuleLoader__.load({ id, factory })`, and `require('react')` comes from the host module table. Edit and refresh (or let HMR reload it).
 
+UI copy lives in the `STRINGS.zh` / `STRINGS.en` dictionaries at the top of `client.js`; `npm test` checks that both dictionaries share the same keys and that every key a component references exists.
+
 ```bash
 npm test
 ```

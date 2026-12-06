@@ -188,6 +188,8 @@ western-frost-eastern-drift/
 
 **没有构建步骤。** `client.js` 直接就是浏览器模块：它通过 `window.__ModuleLoader__.load({ id, factory })` 注册一个惰性工厂，`require('react')` 由宿主模块表提供。改完 `client.js` 刷新页面即可（若开启 HMR 则保存即重载）。
 
+界面文案在 `client.js` 顶部的 `STRINGS.zh` / `STRINGS.en` 两套字典里；`npm test` 会校验两份字典键一致，且组件引用的键都存在。
+
 **自检：**
 
 ```bash

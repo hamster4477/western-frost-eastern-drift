@@ -13,6 +13,7 @@ import { spawnSync } from 'node:child_process'
 import { readFile, stat, readdir } from 'node:fs/promises'
 import { dirname, join, resolve, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import vm from 'node:vm'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const ICON_LIMIT = 256 * 1024
@@ -168,6 +169,38 @@ for (const file of textFiles) {
   for (const pattern of secretPatterns) {
     check(!pattern.test(text), `${file} looks like it contains a credential (${pattern})`)
   }
+}
+
+// ---- runtime UI dictionaries ----------------------------------------------
+function extractObjectLiteral(source, marker) {
+  const start = source.indexOf(marker)
+  if (start < 0) return null
+  const open = source.indexOf('{', start)
+  if (open < 0) return null
+  let depth = 0
+  for (let i = open; i < source.length; i += 1) {
+    const ch = source[i]
+    if (ch === '{') depth += 1
+    else if (ch === '}') {
+      depth -= 1
+      if (depth === 0) return source.slice(open, i + 1)
+    }
+  }
+  return null
+}
+
+const stringsLiteral = extractObjectLiteral(clientSource, 'const STRINGS =')
+const strings = stringsLiteral ? vm.runInNewContext(`(${stringsLiteral})`) : null
+check(strings !== null, 'client.js is missing the STRINGS dictionary')
+if (strings) {
+  const zhKeys = Object.keys(strings.zh ?? {})
+  const enKeys = Object.keys(strings.en ?? {})
+  check(zhKeys.length > 0 && enKeys.length > 0, 'STRINGS must define both zh and en dictionaries')
+  check(zhKeys.length === enKeys.length, `STRINGS zh/en key counts differ (${zhKeys.length} vs ${enKeys.length})`)
+  for (const key of zhKeys) check(enKeys.includes(key), `STRINGS.en is missing "${key}"`)
+  const usedKeys = new Set([...clientSource.matchAll(/\btr\('([^']+)'\)/g)].map((m) => m[1]))
+  check(usedKeys.size > 0, 'client.js does not reference any dictionary key')
+  for (const key of usedKeys) check(zhKeys.includes(key), `client.js references missing dictionary key "${key}"`)
 }
 
 // ---- report ---------------------------------------------------------------
