@@ -40,7 +40,7 @@ window.__ModuleLoader__.load({
         'toggle.title.light': '细雪冻渐：当前细雪（反重力风）· 左键切换大雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉',
         'toggle.title.heavy': '细雪冻渐：当前大雪（全屏漫雪）· 左键切回细雪 · 右键暂停 · 搓雪球可堆两层/三层雪人及叠罗汉',
         'settings.title': '细雪冻渐',
-        'settings.desc': '切换小雪或大雪；积雪由落雪物理累积并随打字缓融。在积雪上揉搓可搓雪球，支持两层/三层礼帽雪人以及雪人叠罗汉（叠太高会真实倾倒翻滚下去）。',
+        'settings.desc': '切换小雪或大雪；积雪由落雪物理累积并随打字缓融。在积雪上揉搓可搓雪球，支持两层/三层礼帽雪人、雪人叠罗汉与雪堡桥；雪人之间有碰撞体积，会并排让位、互相挤开。',
         'settings.intensity': '降雪强度',
         'frost.on': '对话框冰冻：已开启',
         'frost.off': '对话框冰冻：已关闭',
@@ -59,7 +59,7 @@ window.__ModuleLoader__.load({
         'toggle.title.light': 'Western Frost Eastern Drift: light snow (Antigravity style) · left-click for heavy snow · right-click to pause · rub the snow to roll snowballs and build two/three-tier snowmen',
         'toggle.title.heavy': 'Western Frost Eastern Drift: heavy snow (full screen) · left-click for light snow · right-click to pause · rub the snow to roll snowballs and build two/three-tier snowmen',
         'settings.title': 'Western Frost Eastern Drift',
-        'settings.desc': 'Switch between light and heavy snow. The pile builds up from real falling snow and melts as you type. Rub the snow to roll snowballs, build two- or three-tier snowmen with top hats, and stack them; tall towers lean and tumble.',
+        'settings.desc': 'Switch between light and heavy snow. The pile builds up from real falling snow and melts as you type. Rub the snow to roll snowballs, build two- or three-tier snowmen with top hats, stack them, and bridge two snowmen into a castle; snowmen now collide, so they stand shoulder-to-shoulder and push each other aside.',
         'settings.intensity': 'Snowfall intensity',
         'frost.on': 'Composer frost: on',
         'frost.off': 'Composer frost: off',
@@ -757,6 +757,7 @@ window.__ModuleLoader__.load({
 
         let hoverState = null;
         let drag = null;
+        let bridgeModifierHeld = false;
         let nextId = 1;
 
         const still = prefersReducedMotion();
@@ -1045,6 +1046,7 @@ window.__ModuleLoader__.load({
             tiers: tiers.slice(),
             grounded: Boolean(grounded),
             ridingOn: null,
+            bridge: null,   // { left: smL, right: smR } when cradled between two snowmen ("堆城堡"!)
             riderOffsetX: 0,
             // Smooth continuous damped spring-pendulum state (ZERO jitter!)
             tilt: 0,
@@ -1093,6 +1095,7 @@ window.__ModuleLoader__.load({
           sm.vy = 0;
           sm.grounded = baseBall.grounded;
           sm.ridingOn = null;
+          sm.bridge = null;
           sm.toppled = false;
           sm.tilt = 0;
           sm.localTilt = 0;
@@ -1101,8 +1104,22 @@ window.__ModuleLoader__.load({
           spawnCelebrationBurst(sm.x, sm.y - baseBall.r * 0.85, 22);
         }
 
+        function isSupportedBy(child, parent) {
+          if (child.ridingOn === parent) return true;
+          if (child.bridge && (child.bridge.left === parent || child.bridge.right === parent)) return true;
+          return false;
+        }
+
         function hasRider(parent) {
           return snowmen.some((s) => s.ridingOn === parent);
+        }
+
+        function hasBridgeOver(smL, smR) {
+          return snowmen.some(
+            (s) => s.bridge &&
+              ((s.bridge.left === smL && s.bridge.right === smR) ||
+               (s.bridge.left === smR && s.bridge.right === smL))
+          );
         }
 
         function detachRidersOf(parent) {
@@ -1110,39 +1127,44 @@ window.__ModuleLoader__.load({
             if (s.ridingOn === parent) {
               s.ridingOn = null;
               s.grounded = false;
+              detachRidersOf(s);
+            } else if (s.bridge && (s.bridge.left === parent || s.bridge.right === parent)) {
+              const remaining = s.bridge.left === parent ? s.bridge.right : s.bridge.left;
+              const slipDir = remaining ? Math.sign(s.x - remaining.x) || 1 : 1;
+              s.bridge = null;
+              s.grounded = false;
+              s.vx += slipDir * 24;
+              s.tiltVel += slipDir * 0.65;
             }
           }
         }
 
-        function isAncestorOf(possibleAncestor, node) {
-          let cur = node;
-          let guard = 0;
-          while (cur && guard < 24) {
-            if (cur === possibleAncestor) return true;
-            cur = cur.ridingOn;
-            guard += 1;
+        function isAncestorOf(possibleAncestor, node, visited) {
+          if (!node) return false;
+          const seen = visited || new Set();
+          if (seen.has(node)) return false;
+          seen.add(node);
+          if (node === possibleAncestor) return true;
+          if (node.ridingOn && isAncestorOf(possibleAncestor, node.ridingOn, seen)) return true;
+          if (node.bridge) {
+            if (isAncestorOf(possibleAncestor, node.bridge.left, seen)) return true;
+            if (isAncestorOf(possibleAncestor, node.bridge.right, seen)) return true;
           }
           return false;
         }
 
-        function getTowerDepth(sm) {
-          let d = 0;
-          let cur = sm.ridingOn;
-          while (cur && d < 20) {
-            d += 1;
-            cur = cur.ridingOn;
+        function getTowerDepth(sm, visited) {
+          const seen = visited || new Set();
+          if (seen.has(sm)) return 0;
+          seen.add(sm);
+          if (sm.ridingOn) return 1 + getTowerDepth(sm.ridingOn, seen);
+          if (sm.bridge) {
+            return 1 + Math.max(
+              getTowerDepth(sm.bridge.left, seen),
+              getTowerDepth(sm.bridge.right, seen)
+            );
           }
-          return d;
-        }
-
-        function getTowerRoot(sm) {
-          let cur = sm;
-          let guard = 0;
-          while (cur.ridingOn && guard < 20) {
-            cur = cur.ridingOn;
-            guard += 1;
-          }
-          return cur;
+          return 0;
         }
 
         function getTowerChain(root) {
@@ -1159,8 +1181,124 @@ window.__ModuleLoader__.load({
           return chain;
         }
 
+        function getSnowmanMass(sm) {
+          let m = 0;
+          for (let i = 0; i < sm.tiers.length; i += 1) m += sm.tiers[i] * sm.tiers[i];
+          return Math.max(20, m);
+        }
+
+        /**
+         * Exact circle-circle tangent saddle for a snowman (bottom radius rBot)
+         * cradled between two supporting snowmen smL (left) and smR (right) —
+         * enabling sturdy multi-row pyramid / castle building ("堆城堡")!
+         */
+        function computeCastleSaddle(rBot, smL, smR) {
+          const gL = getSnowmanGeometry(smL);
+          const gR = getSnowmanGeometry(smR);
+          const leftFirst = gL.head.x <= gR.head.x;
+          const sL = leftFirst ? gL : gR;
+          const sR = leftFirst ? gR : gL;
+          const leftSm = leftFirst ? smL : smR;
+          const rightSm = leftFirst ? smR : smL;
+
+          const xL = sL.head.x;
+          const yL = sL.head.y - (sL.hasHat ? sL.hatHeight * 0.45 : 0);
+          const rL = sL.head.r;
+          const xR = sR.head.x;
+          const yR = sR.head.y - (sR.hasHat ? sR.hatHeight * 0.45 : 0);
+          const rR = sR.head.r;
+
+          const dx = xR - xL;
+          const dy = yR - yL;
+          const D = Math.hypot(dx, dy);
+          // Must be cleanly separated horizontally (not stacked vertically on top of each other)
+          if (dx < Math.max(rL, rR) * 0.85 || Math.abs(dy) > D * 0.65) return null;
+
+          // Cozy 8% snow nestle factor so snowmen sit snugly into the castle saddle
+          const nest = 0.92;
+          const dL = (rL + rBot) * nest;
+          const dR = (rR + rBot) * nest;
+          if (D >= (dL + dR) * 0.94 || D <= Math.abs(dL - dR) + 2) return null;
+
+          const a = (dL * dL - dR * dR + D * D) / (2 * D);
+          const hSq = dL * dL - a * a;
+          if (hSq < 4) return null;
+          const h = Math.sqrt(hSq);
+          const ux = dx / D;
+          const uy = dy / D;
+          const mx = xL + a * ux;
+          const my = yL + a * uy;
+          // Upper saddle center for sm's bottom sphere
+          const cx = mx + h * uy;
+          const cy = my - h * ux;
+          const slopeTilt = clamp(Math.atan2(dy, dx) * 0.42, -0.22, 0.22);
+
+          return {
+            left: leftSm,
+            right: rightSm,
+            x: cx,
+            y: cy,
+            tilt: slopeTilt,
+            archX: (xL + xR) * 0.5,
+            archY: Math.min(yL - rL, yR - rR) - 4,
+          };
+        }
+
+        /**
+         * Find the best pair of snowmen forming a castle-pyramid saddle near (px, py)
+         * that can stably cradle `sm`.
+         */
+        function findBestCastleBridge(sm, maxSnapDist) {
+          const rBot = sm.tiers[0];
+          const candidates = [];
+          for (let i = 0; i < snowmen.length; i += 1) {
+            const s = snowmen[i];
+            if (s === sm || s.toppled || hasRider(s) || (drag && drag.entity === s)) continue;
+            if (!s.grounded && !s.bridge && !s.ridingOn) continue;
+            if (isAncestorOf(sm, s)) continue;
+            candidates.push(s);
+          }
+
+          let best = null;
+          let bestDist = maxSnapDist;
+          for (let i = 0; i < candidates.length; i += 1) {
+            for (let j = i + 1; j < candidates.length; j += 1) {
+              const a = candidates[i];
+              const b = candidates[j];
+              if (hasBridgeOver(a, b)) continue;
+              const saddle = computeCastleSaddle(rBot, a, b);
+              if (!saddle) continue;
+              const d = Math.hypot(sm.x - saddle.x, sm.y - saddle.y);
+              if (d < bestDist) {
+                bestDist = d;
+                best = saddle;
+              }
+            }
+          }
+          return best;
+        }
+
+        function mountSnowmanOnBridge(sm, saddle) {
+          sm.ridingOn = null;
+          sm.bridge = { left: saddle.left, right: saddle.right };
+          sm.toppled = false;
+          sm.x = saddle.x;
+          sm.y = saddle.y;
+          sm.vx = 0;
+          sm.vy = 0;
+          sm.grounded = true;
+          sm.tilt = saddle.tilt;
+          sm.localTilt = 0;
+          sm.tiltVel = 0;
+          sm.squishVel = 2.1;
+          saddle.left.squishVel = -1.2;
+          saddle.right.squishVel = -1.2;
+          spawnCelebrationBurst(saddle.x, saddle.y + sm.tiers[0] * 0.65, 16);
+        }
+
         function mountSnowmanOnSnowman(topSm, botSm) {
           const botGeom = getSnowmanGeometry(botSm);
+          topSm.bridge = null;
           topSm.ridingOn = botSm;
           topSm.toppled = false;
           topSm.riderOffsetX = clamp((topSm.x - botGeom.crownX) * 0.25, -botGeom.head.r * 0.32, botGeom.head.r * 0.32);
@@ -1207,6 +1345,7 @@ window.__ModuleLoader__.load({
             const node = chain[k];
             const geom = getSnowmanGeometry(node);
             node.ridingOn = null;
+            node.bridge = null;
             node.grounded = false;
             node.toppled = true;
             // Higher pieces whip sideways slightly faster like a real toppling tower
@@ -1240,7 +1379,7 @@ window.__ModuleLoader__.load({
                 }
               }
               for (const sm of snowmen) {
-                if (sm.grounded && !sm.ridingOn && (!drag || drag.entity !== sm)) {
+                if (sm.grounded && !sm.ridingOn && !sm.bridge && (!drag || drag.entity !== sm)) {
                   sm.x += dxCard;
                   sm.y += dyCard;
                 }
@@ -1449,7 +1588,7 @@ window.__ModuleLoader__.load({
             sm.squishVel += squishAcc * dt;
             sm.squish = clamp(sm.squish + sm.squishVel * dt, -0.22, 0.22);
 
-            if ((drag && drag.entity === sm) || sm.ridingOn) continue;
+            if ((drag && drag.entity === sm) || sm.ridingOn || sm.bridge) continue;
 
             const rBot = sm.tiers[0];
             const prevY = sm.y;
@@ -1474,7 +1613,16 @@ window.__ModuleLoader__.load({
             sm.tilt = clamp(sm.tilt + sm.tiltVel * dt, -0.45, 0.45);
             sm.grounded = false;
 
-            // 3a. Check landing onto another snowman's head ("雪人叠罗汉")
+            // 3a-0. Check settling into a 2-snowman Castle Pyramid Saddle (ONLY when Ctrl/Alt held!)
+            if (bridgeModifierHeld && sm.vy >= -20 && Math.hypot(sm.vx, sm.vy) < 380) {
+              const saddle = findBestCastleBridge(sm, 16);
+              if (saddle && prevY <= saddle.y + 12) {
+                mountSnowmanOnBridge(sm, saddle);
+                continue;
+              }
+            }
+
+            // 3a. Check landing onto a single snowman's head ("雪人叠罗汉")
             let stacked = false;
             for (let j = 0; j < snowmen.length; j += 1) {
               const other = snowmen[j];
@@ -1554,11 +1702,157 @@ window.__ModuleLoader__.load({
             snowmen = snowmen.filter((s) => !removedSnowmen.has(s));
           }
 
-          // 4. Synchronize riding snowmen ("叠罗汉") with Exact FK Sway & High-Tower Cascade Topple!
-          //    - 2..5 snowmen: stays stably balanced with increasingly visible, silky sweeping sway.
-          //    - 6..10+ snowmen: big dramatic low-frequency sway builds up; when a huge swing crosses
-          //      TOPPLE_ANGLE, the top 2..5 snowmen snap off TOGETHER and tumble spinning off-screen
-          //      while the lower stack rebounds cleanly!
+          // 3d. Snowman-to-Snowman Sphere Collision Volumes ("堆城堡"不穿模、并排紧靠与滑落!)
+          for (let iter = 0; iter < 2; iter += 1) {
+            for (let i = 0; i < snowmen.length; i += 1) {
+              const a = snowmen[i];
+              if (a.toppled || (drag && drag.entity === a)) continue;
+              const aGeom = getSnowmanGeometry(a);
+              const aFree = !a.ridingOn && !a.bridge;
+
+              for (let j = i + 1; j < snowmen.length; j += 1) {
+                const b = snowmen[j];
+                if (b.toppled || (drag && drag.entity === b)) continue;
+                if (isSupportedBy(a, b) || isSupportedBy(b, a)) continue;
+                const bGeom = getSnowmanGeometry(b);
+                const bFree = !b.ridingOn && !b.bridge;
+
+                // Quick broadphase X check
+                const maxSpan = a.tiers[0] + b.tiers[0] + 18;
+                if (Math.abs(a.x - b.x) > maxSpan * 1.6) continue;
+
+                // Find deepest sphere-vs-sphere penetration between all tiers of A and B
+                let bestOverlap = 0;
+                let bestNx = 0;
+                let bestNy = 0;
+                for (let sa = 0; sa < aGeom.spheres.length; sa += 1) {
+                  const pA = aGeom.spheres[sa];
+                  for (let sb = 0; sb < bGeom.spheres.length; sb += 1) {
+                    const pB = bGeom.spheres[sb];
+                    const dx = pB.x - pA.x;
+                    const dy = pB.y - pA.y;
+                    // 96% soft-snow contact envelope so castle snowmen stand snugly shoulder-to-shoulder
+                    const minDist = (pA.r + pB.r) * 0.96;
+                    const distSq = dx * dx + dy * dy;
+                    if (distSq < minDist * minDist) {
+                      const dist = Math.sqrt(distSq) || 0.001;
+                      const overlap = minDist - dist;
+                      if (overlap > bestOverlap) {
+                        bestOverlap = overlap;
+                        bestNx = dx / dist;
+                        bestNy = dy / dist;
+                      }
+                    }
+                  }
+                }
+
+                if (bestOverlap <= 0.08) continue;
+
+                const massA = getSnowmanMass(a);
+                const massB = getSnowmanMass(b);
+                const totalMass = massA + massB;
+
+                if (aFree && bFree && a.grounded && b.grounded) {
+                  // Both standing side-by-side on the composer: clean horizontal separation (castle base!)
+                  const dirX = Math.abs(b.x - a.x) > 0.2 ? Math.sign(b.x - a.x) : (a.id < b.id ? 1 : -1);
+                  const push = bestOverlap * 0.72;
+                  a.x -= dirX * push * (massB / totalMass);
+                  b.x += dirX * push * (massA / totalMass);
+                  const relVx = (b.vx - a.vx) * dirX;
+                  if (relVx < 0) {
+                    const imp = (-(1 + 0.14) * relVx) / (1 / massA + 1 / massB);
+                    a.vx -= (imp / massA) * dirX;
+                    b.vx += (imp / massB) * dirX;
+                    a.tiltVel -= dirX * clamp(-relVx * 0.0018, 0.02, 0.28);
+                    b.tiltVel += dirX * clamp(-relVx * 0.0018, 0.02, 0.28);
+                  }
+                } else if (aFree && !a.grounded && (!bFree || b.grounded)) {
+                  // Falling snowman A collides with standing/castle snowman B -> realistic slide-off!
+                  a.x -= bestNx * bestOverlap;
+                  a.y -= bestNy * bestOverlap;
+                  const vn = a.vx * bestNx + a.vy * bestNy;
+                  if (vn > 0) {
+                    a.vx -= 1.16 * vn * bestNx;
+                    a.vy -= 1.16 * vn * bestNy;
+                    // Slight sideways snow friction
+                    a.vx *= 0.94;
+                    b.tiltVel += clamp(bestNx * vn * 0.0015, -0.35, 0.35);
+                    if (bFree && b.grounded) {
+                      b.vx += bestNx * vn * 0.14 * (massA / totalMass);
+                    }
+                  }
+                } else if (bFree && !b.grounded && (!aFree || a.grounded)) {
+                  // Falling snowman B collides with standing/castle snowman A -> realistic slide-off!
+                  b.x += bestNx * bestOverlap;
+                  b.y += bestNy * bestOverlap;
+                  const vn = b.vx * bestNx + b.vy * bestNy;
+                  if (vn < 0) {
+                    b.vx -= 1.16 * vn * bestNx;
+                    b.vy -= 1.16 * vn * bestNy;
+                    b.vx *= 0.94;
+                    a.tiltVel -= clamp(bestNx * (-vn) * 0.0015, -0.35, 0.35);
+                    if (aFree && a.grounded) {
+                      a.vx -= bestNx * (-vn) * 0.14 * (massB / totalMass);
+                    }
+                  }
+                } else if (aFree && bFree) {
+                  // Both falling mid-air: soft rigid-body bounce
+                  a.x -= bestNx * bestOverlap * (massB / totalMass);
+                  a.y -= bestNy * bestOverlap * (massB / totalMass);
+                  b.x += bestNx * bestOverlap * (massA / totalMass);
+                  b.y += bestNy * bestOverlap * (massA / totalMass);
+                  const rvx = b.vx - a.vx;
+                  const rvy = b.vy - a.vy;
+                  const vn = rvx * bestNx + rvy * bestNy;
+                  if (vn < 0) {
+                    const imp = (-(1 + 0.18) * vn) / (1 / massA + 1 / massB);
+                    a.vx -= (imp / massA) * bestNx;
+                    a.vy -= (imp / massA) * bestNy;
+                    b.vx += (imp / massB) * bestNx;
+                    b.vy += (imp / massB) * bestNy;
+                  }
+                } else {
+                  // Neighboring stacked towers / castle turrets bumping shoulders: gentle tilt bounce
+                  const dirX = bestNx >= 0 ? 1 : -1;
+                  a.tiltVel -= dirX * clamp(bestOverlap * 0.12, 0.04, 0.45);
+                  b.tiltVel += dirX * clamp(bestOverlap * 0.12, 0.04, 0.45);
+                }
+              }
+            }
+          }
+
+          // 4a. Synchronize Castle Pyramid Bridge snowmen ("堆城堡") in bottom-to-top topological order!
+          const bridged = snowmen.filter((s) => s.bridge && !s.toppled && (!drag || drag.entity !== s));
+          bridged.sort((a, b) => getTowerDepth(a) - getTowerDepth(b));
+          for (let i = 0; i < bridged.length; i += 1) {
+            const sm = bridged[i];
+            const { left: smL, right: smR } = sm.bridge;
+            const validSupports =
+              smL && smR &&
+              !smL.toppled && !smR.toppled &&
+              snowmen.indexOf(smL) !== -1 && snowmen.indexOf(smR) !== -1 &&
+              (!drag || (drag.entity !== smL && drag.entity !== smR));
+
+            const saddle = validSupports ? computeCastleSaddle(sm.tiers[0], smL, smR) : null;
+            if (!saddle) {
+              // Pillars moved too far apart or one collapsed -> bridge snowman drops realistically!
+              sm.bridge = null;
+              sm.grounded = false;
+              continue;
+            }
+            sm.x = saddle.x;
+            sm.y = saddle.y;
+            sm.vx = 0;
+            sm.vy = 0;
+            sm.grounded = smL.grounded || smR.grounded;
+            // Castle pyramid snowmen are super sturdy: gentle damped tilt aligned to roofline
+            const bridgeTargetTilt = saddle.tilt + clamp(wind * 0.0005, -0.018, 0.018);
+            sm.tiltVel += (-32 * (sm.tilt - bridgeTargetTilt) - 7.5 * sm.tiltVel) * dt;
+            sm.tilt = clamp(sm.tilt + sm.tiltVel * dt, -0.35, 0.35);
+            sm.localTilt = 0;
+          }
+
+          // 4b. Synchronize single-column riding spires ("叠罗汉") — works from composer OR castle turrets!
           const roots = snowmen.filter((s) => !s.ridingOn && !s.toppled && (!drag || drag.entity !== s));
 
           for (let rIdx = 0; rIdx < roots.length; rIdx += 1) {
@@ -1577,7 +1871,7 @@ window.__ModuleLoader__.load({
             const windFactor = clamp(wind / 24, -1, 1);
 
             // Root gets a tiny smooth sympathetic base sway when supporting a tall tower
-            if (root.grounded) {
+            if (root.grounded && !root.bridge) {
               const baseSwayTarget = primaryWave * Math.min(0.055, (count - 1) * 0.007) * surge;
               root.tiltVel += (-26 * (root.tilt - baseSwayTarget) - 6.2 * root.tiltVel) * dt;
               root.tilt = clamp(root.tilt + root.tiltVel * dt, -0.14, 0.14);
@@ -1679,6 +1973,7 @@ window.__ModuleLoader__.load({
         }
 
         function onPointerDown(ev) {
+          bridgeModifierHeld = Boolean(ev.ctrlKey || ev.altKey);
           if (ev.button !== 0) return;
           if (getActiveMode() === 'off' || !prefsRef.current.frost) return;
           const hit = hitTestPointer(ev.clientX, ev.clientY);
@@ -1706,6 +2001,7 @@ window.__ModuleLoader__.load({
           } else if (hit.kind === 'snowman') {
             const sm = hit.entity;
             sm.ridingOn = null;
+            sm.bridge = null;
             detachRidersOf(sm);
             sm.toppled = false;
             sm.tilt = 0;
@@ -1755,6 +2051,7 @@ window.__ModuleLoader__.load({
         }
 
         function onPointerMove(ev) {
+          bridgeModifierHeld = Boolean(ev.ctrlKey || ev.altKey);
           const px = ev.clientX;
           const py = ev.clientY;
 
@@ -1822,6 +2119,7 @@ window.__ModuleLoader__.load({
         }
 
         function onPointerUp(ev) {
+          bridgeModifierHeld = Boolean(ev.ctrlKey || ev.altKey);
           if (!drag) return;
           const ent = drag.entity;
           const staleMs = Date.now() - drag.lastMoveMs;
@@ -1876,19 +2174,32 @@ window.__ModuleLoader__.load({
             const rBot = ent.tiers[0];
             let placed = false;
 
-            for (let j = 0; j < snowmen.length; j += 1) {
-              const other = snowmen[j];
-              if (other === ent || other.toppled || hasRider(other) || isAncestorOf(ent, other)) continue;
-              const otherGeom = getSnowmanGeometry(other);
-              const align = Math.abs(ent.x - otherGeom.crownX);
-              const dy = (ent.y + rBot) - otherGeom.crownY;
-              if (align <= otherGeom.head.r + rBot * 1.15 && dy >= -32 && dy <= 32) {
-                mountSnowmanOnSnowman(ent, other);
+            // 1. Friendly snap: Castle Pyramid Bridge between TWO neighboring snowmen (ONLY when Ctrl or Alt is held!)
+            if (bridgeModifierHeld) {
+              const bridgeSaddle = findBestCastleBridge(ent, 30);
+              if (bridgeSaddle) {
+                mountSnowmanOnBridge(ent, bridgeSaddle);
                 placed = true;
-                break;
               }
             }
 
+            // 2. Friendly snap: Single-column stack on top of ONE snowman ("叠罗汉")
+            if (!placed) {
+              for (let j = 0; j < snowmen.length; j += 1) {
+                const other = snowmen[j];
+                if (other === ent || other.toppled || hasRider(other) || isAncestorOf(ent, other)) continue;
+                const otherGeom = getSnowmanGeometry(other);
+                const align = Math.abs(ent.x - otherGeom.crownX);
+                const dy = (ent.y + rBot) - otherGeom.crownY;
+                if (align <= otherGeom.head.r + rBot * 1.15 && dy >= -32 && dy <= 32) {
+                  mountSnowmanOnSnowman(ent, other);
+                  placed = true;
+                  break;
+                }
+              }
+            }
+
+            // 3. Friendly snap: set a 2-tier snowman onto a bigger base snowball -> 3-tier snowman!
             if (!placed && ent.tiers.length === 2) {
               for (let i = 0; i < balls.length; i += 1) {
                 const base = balls[i];
@@ -2002,11 +2313,22 @@ window.__ModuleLoader__.load({
         }
 
         function onKeyDown(ev) {
+          if (ev.ctrlKey || ev.altKey || ev.key === 'Control' || ev.key === 'Alt') {
+            bridgeModifierHeld = true;
+          }
           if (!trackedCard || !trackedCard.el.contains(ev.target)) return;
           if (IGNORED_KEYS.has(ev.key)) return;
           if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
           const isEnterSend = ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing;
           triggerTypingThaw(isEnterSend);
+        }
+
+        function onKeyUp(ev) {
+          bridgeModifierHeld = Boolean(ev.ctrlKey || ev.altKey);
+        }
+
+        function onWindowBlur() {
+          bridgeModifierHeld = false;
         }
 
         function onInput(ev) {
@@ -2495,6 +2817,9 @@ window.__ModuleLoader__.load({
 
           const draggedBall = (drag && (drag.kind === 'rolling' || drag.kind === 'ball')) ? drag.entity : null;
           const draggedSnowman = (drag && drag.kind === 'snowman') ? drag.entity : null;
+          const previewBridge = (draggedSnowman && bridgeModifierHeld)
+            ? findBestCastleBridge(draggedSnowman, 46)
+            : null;
 
           const drawOrderSnowmen = snowmen.slice().sort((a, b) => getTowerDepth(a) - getTowerDepth(b));
           for (let i = 0; i < drawOrderSnowmen.length; i += 1) {
@@ -2509,11 +2834,28 @@ window.__ModuleLoader__.load({
               showCrown =
                 isSnowmanRatioValid(draggedBall.r, geom.head.r) &&
                 Math.hypot(draggedBall.x - geom.head.x, draggedBall.y - geom.head.y) < (draggedBall.r + geom.head.r) * 3.0;
-            } else if (draggedSnowman && draggedSnowman !== sm && !hasRider(sm) && !isAncestorOf(draggedSnowman, sm)) {
+            } else if (!previewBridge && draggedSnowman && draggedSnowman !== sm && !hasRider(sm) && !isAncestorOf(draggedSnowman, sm)) {
               const d = Math.hypot(draggedSnowman.x - geom.crownX, draggedSnowman.y + draggedSnowman.tiers[0] - geom.crownY);
               showCrown = d < 64;
             }
             drawSnowman(sm, showCrown);
+          }
+
+          // Subtle frosty arch shimmer when dragging a snowman into a 2-snowman Castle Pyramid saddle!
+          if (previewBridge) {
+            c2d.save();
+            c2d.strokeStyle = dark ? 'rgba(220, 242, 255, 0.85)' : 'rgba(82, 152, 224, 0.82)';
+            c2d.lineWidth = 1.5;
+            c2d.beginPath();
+            c2d.arc(
+              previewBridge.x,
+              previewBridge.y + draggedSnowman.tiers[0] * 0.25,
+              5.5 + Math.sin(elapsed * 7) * 1.2,
+              0,
+              Math.PI * 2
+            );
+            c2d.stroke();
+            c2d.restore();
           }
 
           for (let i = 0; i < balls.length; i += 1) {
@@ -2626,6 +2968,8 @@ window.__ModuleLoader__.load({
         window.addEventListener('resize', resize);
         document.addEventListener('visibilitychange', onVisibility);
         window.addEventListener('keydown', onKeyDown, true);
+        window.addEventListener('keyup', onKeyUp, true);
+        window.addEventListener('blur', onWindowBlur);
         window.addEventListener('input', onInput, true);
         window.addEventListener('pointerdown', onPointerDown, true);
         window.addEventListener('pointermove', onPointerMove, true);
@@ -2640,6 +2984,8 @@ window.__ModuleLoader__.load({
           window.removeEventListener('resize', resize);
           document.removeEventListener('visibilitychange', onVisibility);
           window.removeEventListener('keydown', onKeyDown, true);
+          window.removeEventListener('keyup', onKeyUp, true);
+          window.removeEventListener('blur', onWindowBlur);
           window.removeEventListener('input', onInput, true);
           window.removeEventListener('pointerdown', onPointerDown, true);
           window.removeEventListener('pointermove', onPointerMove, true);

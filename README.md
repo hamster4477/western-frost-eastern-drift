@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
-[![Version](https://img.shields.io/badge/version-0.1.0-b9cfe4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-b9cfe4.svg)](CHANGELOG.md)
 
 > 「中学为体，西学为霜」—— 一场发生在 Prompt 输入框上的赛博时代“西学东渐”。
 
@@ -23,7 +23,7 @@
 **一行安装：**
 
 ```bash
-dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.2.0/dsh-frost-snow-0.2.0.tgz
 ```
 
 不想敲命令：DSH → **Settings → Plugins → Add plugin** → 选择本仓库目录，或粘贴包名 `dsh-frost-snow`。要求 DSH **0.2.2-rc.5+**。
@@ -59,7 +59,7 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 ### 命令行（推荐）
 
 ```bash
-dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.2.0/dsh-frost-snow-0.2.0.tgz
 ```
 
 把 `desktop` 换成你在用的 profile（Web 版通常是 `web`）。命令会装包并选中 bundle；装完在 **Plugins** 里应能看到 **Western Frost Eastern Drift / 细雪冻渐**。
@@ -74,13 +74,13 @@ dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-ea
 
 ### 离线包
 
-从 [Releases](https://github.com/hamster4477/western-frost-eastern-drift/releases) 下载 `dsh-frost-snow-0.1.0.tgz`，然后：
+从 [Releases](https://github.com/hamster4477/western-frost-eastern-drift/releases) 下载 `dsh-frost-snow-0.2.0.tgz`，然后：
 
 ```bash
-dsh plugin --profile desktop add "file:/绝对路径/dsh-frost-snow-0.1.0.tgz"
+dsh plugin --profile desktop add "file:/绝对路径/dsh-frost-snow-0.2.0.tgz"
 ```
 
-Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
+Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.2.0.tgz"`。
 
 <a id="features"></a>
 
@@ -110,6 +110,8 @@ Windows 路径示例：`"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`。
 | 小雪球叠到大雪球上（半径比 0.42–0.88） | 合成 **两层雪人** |
 | 再叠一颗更小的，或把两层雪人放到更大的雪球上 | 升级为戴礼帽、围巾（4 色随机）的 **三层雪人** |
 | 把雪人拖到另一只雪人头顶 | **雪人叠罗汉**，关节联动 + 阻尼弹簧摇曳 |
+| 按住 Ctrl / Alt 把雪人拖到两只雪人之间 | 架成 **雪堡桥**，可以继续往上叠出多排雪堡 |
+| 雪人彼此靠近 / 从上方落下 | 有**碰撞体积**：并排会互相让位，落下的雪人顺着头顶滑开 |
 | 叠得太高或头重脚轻 | 不会凭空消失：先歪斜，再旋转翻滚着倒下去 |
 | 双击任意雪人 | 化雪消散 |
 
@@ -232,7 +234,7 @@ npm test
 <details>
 <summary>🗂 版本</summary>
 
-- 当前版本 **0.1.0**，首个公开版本；变更见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本 **0.2.0**，首个公开版本；变更见 [CHANGELOG.md](CHANGELOG.md)。
 
 </details>
 

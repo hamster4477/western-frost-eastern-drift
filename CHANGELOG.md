@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-07
+
+### Added
+
+- Snowman-to-snowman sphere collision volumes with mass-weighted separation:
+  grounded snowmen stand shoulder-to-shoulder, falling ones slide off, and
+  neighbouring towers bump and tilt instead of clipping through each other.
+- Castle bridges ("堆城堡"): hold Ctrl or Alt while dropping a snowman between
+  two standing snowmen to cradle it in the saddle and build multi-row
+  pyramids; supports re-sync when the pillars move and collapse naturally.
+
 ## [0.1.0] - 2026-12-07
 
 First public release of **Western Frost Eastern Drift** as the `dsh-frost-snow`

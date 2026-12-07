@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-4c8fd0.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-9db8d2.svg)](https://github.com/hamster4477/western-frost-eastern-drift)
-[![Version](https://img.shields.io/badge/version-0.1.0-b9cfe4.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.2.0-b9cfe4.svg)](CHANGELOG.md)
 
 > *"Chinese learning as the body, Western frost as the application."*
 > A cyber-era "Westward learning, eastward drift" that happens right above the prompt box.
@@ -24,7 +24,7 @@
 **One-line install:**
 
 ```bash
-dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.2.0/dsh-frost-snow-0.2.0.tgz
 ```
 
 Prefer the UI: DSH → **Settings → Plugins → Add plugin** → pick this repository, or paste the package name `dsh-frost-snow`. Requires DSH **0.2.2-rc.5+**.
@@ -60,7 +60,7 @@ The name is a pun on 西学东渐 — “Western learning spreading east”. Her
 ### CLI (recommended)
 
 ```bash
-dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.1.0/dsh-frost-snow-0.1.0.tgz
+dsh plugin --profile desktop add https://github.com/hamster4477/western-frost-eastern-drift/releases/download/v0.2.0/dsh-frost-snow-0.2.0.tgz
 ```
 
 Replace `desktop` with your profile (Web usually uses `web`). The command installs the package and selects its bundle; **Plugins** should then list **Western Frost Eastern Drift**.
@@ -75,13 +75,13 @@ A local directory is linked, not copied: edit `client.js`, refresh the page, and
 
 ### Offline tarball
 
-Download `dsh-frost-snow-0.1.0.tgz` from [Releases](https://github.com/hamster4477/western-frost-eastern-drift/releases), then:
+Download `dsh-frost-snow-0.2.0.tgz` from [Releases](https://github.com/hamster4477/western-frost-eastern-drift/releases), then:
 
 ```bash
-dsh plugin --profile desktop add "file:/absolute/path/dsh-frost-snow-0.1.0.tgz"
+dsh plugin --profile desktop add "file:/absolute/path/dsh-frost-snow-0.2.0.tgz"
 ```
 
-Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
+Windows example: `"file:F:\Downloads\dsh-frost-snow-0.2.0.tgz"`.
 
 <a id="features"></a>
 
@@ -111,6 +111,8 @@ Windows example: `"file:F:\Downloads\dsh-frost-snow-0.1.0.tgz"`.
 | Drop a small ball onto a bigger one (ratio 0.42–0.88) | A **two-tier snowman** |
 | Add a third, smaller ball (or place the two-tier on a bigger base) | A **three-tier snowman** with a top hat and a randomly coloured scarf |
 | Drag one snowman onto another's head | **Snowman stacking** with joint coupling and damped-spring sway |
+| Hold Ctrl / Alt and drop a snowman between two others | Bridges them into a **castle saddle** for multi-row pyramid building |
+| Snowmen near or above each other | Have **collision volumes**: shoulder-to-shoulder separation, and falling snowmen slide off |
 | Stack too tall or top-heavy | It never vanishes: it leans, rotates and tumbles off the screen |
 | Double-click a snowman | Melts into snow dust |
 
@@ -233,7 +235,7 @@ Disable or remove the plugin in Plugins, then delete `dsh.xixue-dongjian.v1` fro
 <details>
 <summary>🗂 Version</summary>
 
-- Current version **0.1.0**, the first public release; see [CHANGELOG.md](CHANGELOG.md).
+- Current version **0.2.0**, the first public release; see [CHANGELOG.md](CHANGELOG.md).
 
 </details>
 

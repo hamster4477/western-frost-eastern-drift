@@ -1,6 +1,6 @@
 {
   "name": "dsh-frost-snow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Western Frost Eastern Drift (细雪冻渐) — Antigravity-inspired snowfall, physically accumulated snow and interactive snowmen for the DeepSeek Harness composer.",
   "type": "module",
   "license": "MIT",
